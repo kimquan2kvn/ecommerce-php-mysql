@@ -50,7 +50,7 @@
 
 
 
-                            <div class="sb-sidenav-menu-heading">Order Management</div>
+                            <div class="sb-sidenav-menu-heading">Quản lý đơn hàng</div>
                    <!--- Products --->
             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#orders" aria-expanded="false" aria-controls="orders">
                                 <div class="sb-nav-link-icon"><i class="fas fa-shopping-cart"></i></div>

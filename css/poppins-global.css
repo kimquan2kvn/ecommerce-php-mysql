@@ -1,0 +1,125 @@
+/* Import Google Fonts Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Global Font Application */
+* {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+body, html {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600;
+}
+
+/* Navigation */
+.navbar, .navbar-nav, .nav, .menu {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500;
+}
+
+.navbar-nav li a, .nav li a {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn, button, input[type="button"], input[type="submit"] {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500;
+}
+
+/* Forms */
+input, textarea, select, label {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Tables */
+table, th, td {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Cards and Panels */
+.panel, .card, .panel-heading, .card-header {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.panel-title, .card-title {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600;
+}
+
+/* Breadcrumbs */
+.breadcrumb, .breadcrumb li, .breadcrumb a {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Footer */
+.footer, .footer-content {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Product related */
+.product-name, .product-title, .product-price {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500;
+}
+
+/* Sidebar */
+.sidebar, .sidebar-menu, .sidebar-content {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Alerts and Messages */
+.alert, .message, .notification {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Dropdown */
+.dropdown, .dropdown-menu, .dropdown-item {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Modal */
+.modal, .modal-header, .modal-body, .modal-footer {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 400;
+}
+
+/* Specific weight classes */
+.font-light {
+    font-weight: 300 !important;
+}
+
+.font-normal {
+    font-weight: 400 !important;
+}
+
+.font-medium {
+    font-weight: 500 !important;
+}
+
+.font-semibold {
+    font-weight: 600 !important;
+}
+
+.font-bold {
+    font-weight: 700 !important;
+}
+
+/* Override any existing font families */
+.roboto, .arial, .helvetica {
+    font-family: 'Poppins', sans-serif !important;
+}

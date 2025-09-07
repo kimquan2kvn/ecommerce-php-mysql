@@ -15,22 +15,22 @@ $num=mysqli_num_rows($sql);
 if($num>0)
 {
  $con=mysqli_query($con,"update users set password='$newpwd' where id='$uid'");
-echo "<script>alert('Password Changed Successfully !!');</script>";
+echo "<script>alert('Mật khẩu đã được thay đổi thành công!!');</script>";
  echo "<script type='text/javascript'> document.location ='change-password.php'; </script>";
 }else{
-    echo "<script>alert('Current Password not match !!');</script>";
+    echo "<script>alert('Mật khẩu hiện tại không đúng!!');</script>";
      echo "<script type='text/javascript'> document.location ='change-password.php'; </script>";
 }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping | User Sign up</title>
+        <title>Mua Sắm | Thay Đổi Mật Khẩu</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -44,25 +44,25 @@ function valid()
 {
 if(document.chngpwd.cpass.value=="")
 {
-alert("Current Password Filed is Empty !!");
+alert("Trường mật khẩu hiện tại đang trống!!");
 document.chngpwd.cpass.focus();
 return false;
 }
 else if(document.chngpwd.newpass.value=="")
 {
-alert("New Password Filed is Empty !!");
+alert("Trường mật khẩu mới đang trống!!");
 document.chngpwd.newpass.focus();
 return false;
 }
 else if(document.chngpwd.cnfpass.value=="")
 {
-alert("Confirm Password Filed is Empty !!");
+alert("Trường xác nhận mật khẩu đang trống!!");
 document.chngpwd.cnfpass.focus();
 return false;
 }
 else if(document.chngpwd.newpass.value!= document.chngpwd.cnfpass.value)
 {
-alert("Password and Confirm Password Field do not match  !!");
+alert("Mật khẩu và xác nhận mật khẩu không khớp!!");
 document.chngpwd.cnfpass.focus();
 return false;
 }
@@ -79,7 +79,7 @@ return true;
 
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Change Password</h1>
+                    <h1 class="display-4 fw-bolder">Thay Đổi Mật Khẩu</h1>
                 </div>
 
             </div>
@@ -90,12 +90,12 @@ return true;
      
 <form method="post" name="chngpwd" onSubmit="return valid();">
      <div class="row">
-         <div class="col-2">Current Password</div>
+         <div class="col-2">Mật Khẩu Hiện Tại</div>
          <div class="col-6">    
             <input type="password" class="form-control" id="cpass" name="cpass" required="required"></div>
      </div>
        <div class="row mt-3">
-         <div class="col-2">New Password</div>
+         <div class="col-2">Mật Khẩu Mới</div>
          <div class="col-6">
      <input type="password" class="form-control" id="newpass" name="newpass">
          </div>
@@ -103,7 +103,7 @@ return true;
      </div>
 
        <div class="row mt-3">
-         <div class="col-2">Confirm Password</div>
+         <div class="col-2">Xác Nhận Mật Khẩu</div>
          <div class="col-6"><input type="password" class="form-control" id="cnfpass" name="cnfpass" required="required" ></div>
      </div>
 
@@ -111,7 +111,7 @@ return true;
 
                <div class="row mt-3">
                  <div class="col-4">&nbsp;</div>
-         <div class="col-6"><input type="submit" name="update" id="update" class="btn btn-primary" value="Update" required></div>
+         <div class="col-6"><input type="submit" name="update" id="update" class="btn btn-primary" value="Cập Nhật" required></div>
      </div>
  </form>
               

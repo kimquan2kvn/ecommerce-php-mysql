@@ -3,13 +3,13 @@ include_once('includes/config.php');
 error_reporting(0);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Contact us</title>
+        <title>Cổng Mua Sắm | Liên Hệ</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -25,7 +25,7 @@ error_reporting(0);
             <div class="container px-4 px-lg-5 my-5">
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Contact Us</h1>
+                    <h1 class="display-4 fw-bolder">Liên Hệ</h1>
         
                 </div>
             </div>
@@ -37,20 +37,20 @@ error_reporting(0);
 <div style="width:100%">
 <table class="table">
     <tr>
-        <th width="200">Address</th>
-        <td width="500">4665 Abc Buliding,<br />
-        XYZ Areab,<br />
-New Delhi, Delhi 110097,<br />
-India
+        <th width="200">Địa Chỉ</th>
+        <td width="500">Số 123 Đường Nguyễn Trãi,<br />
+        Quận Thanh Xuân,<br />
+Hà Nội, Việt Nam<br />
+Mã bưu điện: 100000
     </td>
     </tr>
         <tr>
-        <th>Contact no</th>
-        <td>123457890,01122334455</td>
+        <th>Số Điện Thoại</th>
+        <td>024-1234-5678, 0987-654-321</td>
     </tr>
         <tr>
         <th>Email</th>
-        <td>info@yourdomain.com</td>
+        <td>lienhe@cuahangmuasam.vn</td>
     </tr>
 </table>
 </div>

@@ -3,13 +3,13 @@ include_once('includes/config.php');
 error_reporting(0);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shop Homepage </title>
+        <title>Danh Mục Cửa Hàng</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -24,7 +24,7 @@ error_reporting(0);
         <header class="bg-dark py-5">
             <div class="container px-4 px-lg-5 my-5">
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Shop Categories</h1>
+                    <h1 class="display-4 fw-bolder">Danh Mục Sản Phẩm</h1>
                 </div>
             </div>
         </header>

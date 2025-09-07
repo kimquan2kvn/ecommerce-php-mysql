@@ -34,7 +34,7 @@ $addedby=$_SESSION['aid'];
     move_uploaded_file($_FILES["productimage2"]["tmp_name"],"productimages/".$imgnewfile2);
     move_uploaded_file($_FILES["productimage3"]["tmp_name"],"productimages/".$imgnewfile3);
 $sql=mysqli_query($con,"insert into products(category,subCategory,productName,productCompany,productPrice,productDescription,shippingCharge,productAvailability,productImage1,productImage2,productImage3,productPriceBeforeDiscount,addedBy) values('$category','$subcat','$productname','$productcompany','$productprice','$productdescription','$productscharge','$productavailability','$imgnewfile1','$imgnewfile2','$imgnewfile3','$productpricebd','$addedby')");
-echo "<script>alert('Product Added added successfully');</script>";
+echo "<script>alert('Sản phẩm đã được thêm thành công');</script>";
 echo "<script>window.location.href='manage-subcategories.php'</script>";
 }
 
@@ -55,7 +55,7 @@ echo "<script>window.location.href='manage-subcategories.php'</script>";
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Add Products</title>
+        <title>Cổng Mua Sắm | Thêm Sản Phẩm</title>
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
         <script src="js/jquery-3.5.1.min.js"></script>
@@ -80,19 +80,19 @@ function getSubcat(val) {
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Add Product</h1>
+                        <h1 class="mt-4">Thêm Sản Phẩm</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Add Product</li>
+                            <li class="breadcrumb-item"><a href="dashboard.php">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Thêm Sản Phẩm</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-body">
 <form  method="post" enctype="multipart/form-data">                                
 <div class="row">
-<div class="col-2">Category Name</div>
+<div class="col-2">Tên Danh Mục</div>
 <div class="col-4">
 <select name="category" id="category" class="form-control" onChange="getSubcat(this.value);" required>
-<option value="">Select Category</option> 
+<option value="">Chọn Danh Mục</option> 
 <?php $query=mysqli_query($con,"select * from category");
 while($row=mysqli_fetch_array($query))
 {?>
@@ -104,85 +104,85 @@ while($row=mysqli_fetch_array($query))
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Sub Category name</div>
+<div class="col-2">Tên Danh Mục Phụ</div>
 <div class="col-4"><select   name="subcategory"  id="subcategory" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Name</div>
-<div class="col-4"><input type="text"    name="productName"  placeholder="Enter Product Name" class="form-control" required>
+<div class="col-2">Tên Sản Phẩm</div>
+<div class="col-4"><input type="text"    name="productName"  placeholder="Nhập Tên Sản Phẩm" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Company</div>
-<div class="col-4"><input type="text"    name="productCompany"  placeholder="Enter Product Comapny Name" class="form-control" required>
+<div class="col-2">Công Ty Sản Phẩm</div>
+<div class="col-4"><input type="text"    name="productCompany"  placeholder="Nhập Tên Công Ty Sản Phẩm" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Price Before Discount</div>
-<div class="col-4"><input type="text"    name="productpricebd"  placeholder="Enter Product Price" class="form-control" required>
+<div class="col-2">Giá Sản Phẩm Trước Giảm Giá</div>
+<div class="col-4"><input type="text"    name="productpricebd"  placeholder="Nhập Giá Sản Phẩm" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Price After Discount(Selling Price)</div>
-<div class="col-4"><input type="text"    name="productprice"  placeholder="Enter Product Price" class="form-control" required>
+<div class="col-2">Giá Sản Phẩm Sau Giảm Giá (Giá Bán)</div>
+<div class="col-4"><input type="text"    name="productprice"  placeholder="Nhập Giá Sản Phẩm" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Description</div>
-<div class="col-4"><textarea  name="productDescription"  placeholder="Enter Product Description" rows="6" class="form-control"></textarea>
+<div class="col-2">Mô Tả Sản Phẩm</div>
+<div class="col-4"><textarea  name="productDescription"  placeholder="Nhập Mô Tả Sản Phẩm" rows="6" class="form-control"></textarea>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Shipping Charge</div>
-<div class="col-4"><input type="text"    name="productShippingcharge"  placeholder="Enter Product Shipping Charge" class="form-control" required>
+<div class="col-2">Phí Vận Chuyển Sản Phẩm</div>
+<div class="col-4"><input type="text"    name="productShippingcharge"  placeholder="Nhập Phí Vận Chuyển Sản Phẩm" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Availability</div>
+<div class="col-2">Tình Trạng Sản Phẩm</div>
 <div class="col-4"><select   name="productAvailability"  id="productAvailability" class="form-control" required>
-<option value="">Select</option>
-<option value="In Stock">In Stock</option>
-<option value="Out of Stock">Out of Stock</option>
+<option value="">Chọn</option>
+<option value="In Stock">Còn Hàng</option>
+<option value="Out of Stock">Hết Hàng</option>
 </select>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Featured Image</div>
-<div class="col-4"><input type="file" name="productimage1" id="productimage1"  class="form-control" accept="image/*" title="Accept images only" required>
+<div class="col-2">Hình Ảnh Nổi Bật Sản Phẩm</div>
+<div class="col-4"><input type="file" name="productimage1" id="productimage1"  class="form-control" accept="image/*" title="Chỉ chấp nhận hình ảnh" required>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Image 2</div>
-<div class="col-4"><input type="file" name="productimage2"  class="form-control" accept="image/*" title="Accept images only" required>
+<div class="col-2">Hình Ảnh Sản Phẩm 2</div>
+<div class="col-4"><input type="file" name="productimage2"  class="form-control" accept="image/*" title="Chỉ chấp nhận hình ảnh" required>
 </div>
 </div>
 
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Image 3</div>
-<div class="col-4"><input type="file" name="productimage3"  class="form-control" accept="image/*" title="Accept images only" required>
+<div class="col-2">Hình Ảnh Sản Phẩm 3</div>
+<div class="col-4"><input type="file" name="productimage3"  class="form-control" accept="image/*" title="Chỉ chấp nhận hình ảnh" required>
 </div>
 </div>
 
 <div class="row">
-<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Submit</button></div>
+<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Gửi</button></div>
 </div>
 
 </form>

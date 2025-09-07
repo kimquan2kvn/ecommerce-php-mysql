@@ -12,10 +12,10 @@ if(isset($_GET['action']) && $_GET['action']=="add"){
 		if(mysqli_num_rows($query_p)!=0){
 			$row_p=mysqli_fetch_array($query_p);
 			$_SESSION['cart'][$row_p['id']]=array("quantity" => 1, "price" => $row_p['productPrice']);
-					echo "<script>alert('Product has been added to the cart')</script>";
+					echo "<script>alert('Sản phẩm đã được thêm vào giỏ hàng')</script>";
 		echo "<script type='text/javascript'> document.location ='my-cart.php'; </script>";
 		}else{
-			$message="Product ID is invalid";
+			$message="ID sản phẩm không hợp lệ";
 		}
 	}
 }
@@ -28,7 +28,7 @@ header('location:login.php');
 else
 {
 mysqli_query($con,"insert into wishlist(userId,productId) values('".$_SESSION['id']."','$pid')");
-echo "<script>alert('Product aaded in wishlist');</script>";
+echo "<script>alert('Sản phẩm đã được thêm vào danh sách yêu thích');</script>";
 header('location:my-wishlist.php');
 
 }
@@ -47,7 +47,7 @@ if(isset($_POST['submit']))
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+	<html lang="vi">
 	<head>
 		<meta charset="utf-8">
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -56,7 +56,7 @@ if(isset($_POST['submit']))
 		<meta name="author" content="">
 	    <meta name="keywords" content="MediaCenter, Template, eCommerce">
 	    <meta name="robots" content="all">
-	    <title>Product Details</title>
+	    <title>Chi Tiết Sản Phẩm</title>
 	    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	    <link rel="stylesheet" href="assets/css/main.css">
 	    <link rel="stylesheet" href="assets/css/red.css">
@@ -105,7 +105,7 @@ while ($rw=mysqli_fetch_array($ret)) {
 
 
 			<ul class="list-inline list-unstyled">
-				<li><a href="index.php">Home</a></li>
+				<li><a href="index.php">Trang Chủ</a></li>
 				<li><?php echo htmlentities($rw['catname']);?></a></li>
 				<li><?php echo htmlentities($rw['subcatname']);?></li>
 				<li class='active'><?php echo htmlentities($rw['pname']);?></li>
@@ -123,7 +123,7 @@ while ($rw=mysqli_fetch_array($ret)) {
 
 					<!-- ==============================================CATEGORY============================================== -->
 <div class="sidebar-widget outer-bottom-xs wow fadeInUp">
-	<h3 class="section-title">Category</h3>
+	<h3 class="section-title">Danh Mục</h3>
 	<div class="sidebar-widget-body m-t-10">
 		<div class="accordion">
 
@@ -145,7 +145,7 @@ while($row=mysqli_fetch_array($sql))
 </div>
 	<!-- ============================================== CATEGORY : END ============================================== -->					<!-- ============================================== HOT DEALS ============================================== -->
 <div class="sidebar-widget hot-deals wow fadeInUp">
-	<h3 class="section-title">hot deals</h3>
+	<h3 class="section-title">Ưu Đãi Hot</h3>
 	<div class="owl-carousel sidebar-carousel custom-carousel owl-theme outer-top-xs">
 		
 								   <?php
@@ -170,10 +170,10 @@ while ($rws=mysqli_fetch_array($ret)) {
 
 							<div class="product-price">	
 								<span class="price">
-									Rs. <?php echo htmlentities($rws['productPrice']);?>.00
+									<?php echo number_format(htmlentities($rws['productPrice']));?> VNĐ
 								</span>
 									
-							    <span class="price-before-discount">Rs.<?php echo htmlentities($row['productPriceBeforeDiscount']);?></span>					
+							    <span class="price-before-discount"><?php echo number_format(htmlentities($row['productPriceBeforeDiscount']));?> VNĐ</span>					
 							
 							</div><!-- /.product-price -->
 							
@@ -189,9 +189,9 @@ while ($rws=mysqli_fetch_array($ret)) {
 								<i class="fa fa-shopping-cart"></i>													
 							</button>
 							<a href="category.php?page=product&action=add&id=<?php echo $row['id']; ?>">
-							<button class="btn btn-primary" type="button">Add to cart</button></a>
+							<button class="btn btn-primary" type="button">Thêm vào giỏ</button></a>
 								<?php } else {?>
-							<div class="action" style="color:red">Out of Stock</div>
+							<div class="action" style="color:red">Hết Hàng</div>
 					<?php } ?>
 															
 								</div>
@@ -314,7 +314,7 @@ $num=mysqli_num_rows($rt);
 								<div class="row">
 									<div class="col-sm-3">
 										<div class="stock-box">
-											<span class="label">Availability :</span>
+											<span class="label">Tình trạng :</span>
 										</div>	
 									</div>
 									<div class="col-sm-9">
@@ -331,7 +331,7 @@ $num=mysqli_num_rows($rt);
 								<div class="row">
 									<div class="col-sm-3">
 										<div class="stock-box">
-											<span class="label">Product Brand :</span>
+											<span class="label">Thương hiệu :</span>
 										</div>	
 									</div>
 									<div class="col-sm-9">
@@ -347,14 +347,14 @@ $num=mysqli_num_rows($rt);
 								<div class="row">
 									<div class="col-sm-3">
 										<div class="stock-box">
-											<span class="label">Shipping Charge :</span>
+											<span class="label">Phí vận chuyển :</span>
 										</div>	
 									</div>
 									<div class="col-sm-9">
 										<div class="stock-box">
 											<span class="value"><?php if($row['shippingCharge']==0)
 											{
-												echo "Free";
+												echo "Miễn phí";
 											}
 											else
 											{
@@ -373,8 +373,8 @@ $num=mysqli_num_rows($rt);
 
 									<div class="col-sm-6">
 										<div class="price-box">
-											<span class="price">Rs. <?php echo htmlentities($row['productPrice']);?></span>
-											<span class="price-strike">Rs.<?php echo htmlentities($row['productPriceBeforeDiscount']);?></span>
+											<span class="price"><?php echo number_format(htmlentities($row['productPrice']));?> VNĐ</span>
+											<span class="price-strike"><?php echo number_format(htmlentities($row['productPriceBeforeDiscount']));?> VNĐ</span>
 										</div>
 									</div>
 
@@ -383,7 +383,7 @@ $num=mysqli_num_rows($rt);
 
 									<div class="col-sm-6">
 										<div class="favorite-button m-t-10">
-											<a class="btn btn-primary" data-toggle="tooltip" data-placement="right" title="Wishlist" href="product-details.php?pid=<?php echo htmlentities($row['id'])?>&&action=wishlist">
+											<a class="btn btn-primary" data-toggle="tooltip" data-placement="right" title="Yêu thích" href="product-details.php?pid=<?php echo htmlentities($row['id'])?>&&action=wishlist">
 											    <i class="fa fa-heart"></i>
 											</a>
 											
@@ -403,7 +403,7 @@ $num=mysqli_num_rows($rt);
 								<div class="row">
 									
 									<div class="col-sm-2">
-										<span class="label">Qty :</span>
+										<span class="label">Số lượng :</span>
 									</div>
 									
 									<div class="col-sm-2">
@@ -420,9 +420,9 @@ $num=mysqli_num_rows($rt);
 
 									<div class="col-sm-7">
 <?php if($row['productAvailability']=='In Stock'){?>
-										<a href="product-details.php?page=product&action=add&id=<?php echo $row['id']; ?>" class="btn btn-primary"><i class="fa fa-shopping-cart inner-right-vs"></i> ADD TO CART</a>
+										<a href="product-details.php?page=product&action=add&id=<?php echo $row['id']; ?>" class="btn btn-primary"><i class="fa fa-shopping-cart inner-right-vs"></i> THÊM VÀO GIỎ</a>
 													<?php } else {?>
-							<div class="action" style="color:red">Out of Stock</div>
+							<div class="action" style="color:red">Hết Hàng</div>
 					<?php } ?>
 									</div>
 
@@ -455,8 +455,8 @@ $num=mysqli_num_rows($rt);
 					<div class="row">
 						<div class="col-sm-3">
 							<ul id="product-tabs" class="nav nav-tabs nav-tab-cell">
-								<li class="active"><a data-toggle="tab" href="#description">DESCRIPTION</a></li>
-								<li><a data-toggle="tab" href="#review">REVIEW</a></li>
+								<li class="active"><a data-toggle="tab" href="#description">MÔ TẢ</a></li>
+								<li><a data-toggle="tab" href="#review">ĐÁNH GIÁ</a></li>
 							</ul><!-- /.nav-tabs #product-tabs -->
 						</div>
 						<div class="col-sm-9">
@@ -473,7 +473,7 @@ $num=mysqli_num_rows($rt);
 									<div class="product-tab">
 																				
 										<div class="product-reviews">
-											<h4 class="title">Customer Reviews</h4>
+											<h4 class="title">Đánh Giá Khách Hàng</h4>
 <?php $qry=mysqli_query($con,"select * from productreviews where productId='$pid'");
 while($rvw=mysqli_fetch_array($qry))
 {
@@ -484,9 +484,9 @@ while($rvw=mysqli_fetch_array($qry))
 													<div class="review-title"><span class="summary"><?php echo htmlentities($rvw['summary']);?></span><span class="date"><i class="fa fa-calendar"></i><span><?php echo htmlentities($rvw['reviewDate']);?></span></span></div>
 
 													<div class="text">"<?php echo htmlentities($rvw['review']);?>"</div>
-													<div class="text"><b>Quality :</b>  <?php echo htmlentities($rvw['quality']);?> Star</div>
-													<div class="text"><b>Price :</b>  <?php echo htmlentities($rvw['price']);?> Star</div>
-													<div class="text"><b>value :</b>  <?php echo htmlentities($rvw['value']);?> Star</div>
+													<div class="text"><b>Chất lượng :</b>  <?php echo htmlentities($rvw['quality']);?> Sao</div>
+													<div class="text"><b>Giá cả :</b>  <?php echo htmlentities($rvw['price']);?> Sao</div>
+													<div class="text"><b>Giá trị :</b>  <?php echo htmlentities($rvw['value']);?> Sao</div>
                                                 <div class="author m-t-15"><i class="fa fa-pencil-square-o"></i> <span class="name"><?php echo htmlentities($rvw['name']);?></span></div>													</div>
 											
 											</div>
@@ -496,23 +496,23 @@ while($rvw=mysqli_fetch_array($qry))
 
 										
 										<div class="product-add-review">
-											<h4 class="title">Write your own review</h4>
+											<h4 class="title">Viết đánh giá của bạn</h4>
 											<div class="review-table">
 												<div class="table-responsive">
 													<table class="table table-bordered">	
 														<thead>
 															<tr>
 																<th class="cell-label">&nbsp;</th>
-																<th>1 star</th>
-																<th>2 stars</th>
-																<th>3 stars</th>
-																<th>4 stars</th>
-																<th>5 stars</th>
+																<th>1 sao</th>
+																<th>2 sao</th>
+																<th>3 sao</th>
+																<th>4 sao</th>
+																<th>5 sao</th>
 															</tr>
 														</thead>	
 														<tbody>
 															<tr>
-																<td class="cell-label">Quality</td>
+																<td class="cell-label">Chất lượng</td>
 																<td><input type="radio" name="quality" class="radio" value="1"></td>
 																<td><input type="radio" name="quality" class="radio" value="2"></td>
 																<td><input type="radio" name="quality" class="radio" value="3"></td>
@@ -520,7 +520,7 @@ while($rvw=mysqli_fetch_array($qry))
 																<td><input type="radio" name="quality" class="radio" value="5"></td>
 															</tr>
 															<tr>
-																<td class="cell-label">Price</td>
+																<td class="cell-label">Giá cả</td>
 																<td><input type="radio" name="price" class="radio" value="1"></td>
 																<td><input type="radio" name="price" class="radio" value="2"></td>
 																<td><input type="radio" name="price" class="radio" value="3"></td>
@@ -528,7 +528,7 @@ while($rvw=mysqli_fetch_array($qry))
 																<td><input type="radio" name="price" class="radio" value="5"></td>
 															</tr>
 															<tr>
-																<td class="cell-label">Value</td>
+																<td class="cell-label">Giá trị</td>
 																<td><input type="radio" name="value" class="radio" value="1"></td>
 																<td><input type="radio" name="value" class="radio" value="2"></td>
 																<td><input type="radio" name="value" class="radio" value="3"></td>
@@ -547,18 +547,18 @@ while($rvw=mysqli_fetch_array($qry))
 														<div class="row">
 															<div class="col-sm-6">
 																<div class="form-group">
-																	<label for="exampleInputName">Your Name <span class="astk">*</span></label>
+																	<label for="exampleInputName">Tên của bạn <span class="astk">*</span></label>
 																<input type="text" class="form-control txt" id="exampleInputName" placeholder="" name="name" required="required">
 																</div><!-- /.form-group -->
 																<div class="form-group">
-																	<label for="exampleInputSummary">Summary <span class="astk">*</span></label>
+																	<label for="exampleInputSummary">Tóm tắt <span class="astk">*</span></label>
 																	<input type="text" class="form-control txt" id="exampleInputSummary" placeholder="" name="summary" required="required">
 																</div><!-- /.form-group -->
 															</div>
 
 															<div class="col-md-6">
 																<div class="form-group">
-																	<label for="exampleInputReview">Review <span class="astk">*</span></label>
+																	<label for="exampleInputReview">Đánh giá <span class="astk">*</span></label>
 
 <textarea class="form-control txt txt-review" id="exampleInputReview" rows="4" placeholder="" name="review" required="required"></textarea>
 																</div><!-- /.form-group -->
@@ -566,7 +566,7 @@ while($rvw=mysqli_fetch_array($qry))
 														</div><!-- /.row -->
 														
 														<div class="action text-right">
-															<button name="submit" class="btn btn-primary btn-upper">SUBMIT REVIEW</button>
+															<button name="submit" class="btn btn-primary btn-upper">GỬI ĐÁNH GIÁ</button>
 														</div><!-- /.action -->
 
 													</form><!-- /.cnt-form -->
@@ -589,7 +589,7 @@ while($rvw=mysqli_fetch_array($qry))
 			$subcid=$row['subCategory']; } ?>
 				<!-- ============================================== UPSELL PRODUCTS ============================================== -->
 <section class="section featured-product wow fadeInUp">
-	<h3 class="section-title">Realted Products </h3>
+	<h3 class="section-title">Sản Phẩm Liên Quan</h3>
 	<div class="owl-carousel home-owl-carousel upsell-product custom-carousel owl-theme outer-top-xs">
 	   
 		<?php 
@@ -619,9 +619,8 @@ while($rw=mysqli_fetch_array($qry))
 
 			<div class="product-price">	
 				<span class="price">
-					Rs.<?php echo htmlentities($rw['productPrice']);?>			</span>
-										     <span class="price-before-discount">Rs.
-										     <?php echo htmlentities($rw['productPriceBeforeDiscount']);?></span>
+					<?php echo number_format(htmlentities($rw['productPrice']));?> VNĐ			</span>
+										     <span class="price-before-discount"><?php echo number_format(htmlentities($rw['productPriceBeforeDiscount']));?> VNĐ</span>
 									
 			</div><!-- /.product-price -->
 			
@@ -633,7 +632,7 @@ while($rw=mysqli_fetch_array($qry))
 							<button class="btn btn-primary icon" data-toggle="dropdown" type="button">
 								<i class="fa fa-shopping-cart"></i>													
 							</button>
-						<a href="product-details.php?page=product&action=add&id=<?php echo $rw['id']; ?>" class="lnk btn btn-primary">Add to cart</a>
+						<a href="product-details.php?page=product&action=add&id=<?php echo $rw['id']; ?>" class="lnk btn btn-primary">Thêm vào giỏ</a>
 													
 						</li>
 	                   

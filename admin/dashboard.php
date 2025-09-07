@@ -37,7 +37,7 @@ $tregusers=$results1['totalusers'];
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shooping Portal | Admin Dashboard</title>
+        <title>Cổng Mua Sắm | Bảng Điều Khiển Quản Trị</title>
         <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" crossorigin="anonymous"></script>
@@ -51,9 +51,9 @@ $tregusers=$results1['totalusers'];
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Dashboard</h1>
+                        <h1 class="mt-4">Bảng Điều Khiển</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item active">Dashboard</li>
+                            <li class="breadcrumb-item active">Bảng Điều Khiển</li>
                         </ol>
            <div class="row">
                             <div class="col-lg-6 col-xl-3 mb-4">
@@ -61,13 +61,13 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Total Order</div>
+                                                <div class="text-white-75 small">Tổng Đơn Hàng</div>
                                                 <div class="text-lg fw-bold"><?php echo $torders; ?></div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="all-orders.php">View Details</a>
+                                        <a class="text-white stretched-link" href="all-orders.php">Xem Chi Tiết</a>
                               
                                     </div>
                                 </div>
@@ -77,14 +77,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">New Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Mới</div>
                                                 <div class="text-lg fw-bold"><?php echo $norders; ?></div>
                                             </div>
                                  
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="new-order.php">View Details</a>
+                                        <a class="text-white stretched-link" href="new-order.php">Xem Chi Tiết</a>
                                     </div>
                                 </div>
                             </div>
@@ -93,14 +93,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Packed Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đã Đóng Gói</div>
                                                 <div class="text-lg fw-bold"><?php echo $porders; ?></div>
                                             </div>
                                    
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="packed-orders.php">View Tasks</a>
+                                        <a class="text-white stretched-link" href="packed-orders.php">Xem Nhiệm Vụ</a>
                                     </div>
                                 </div>
                             </div>
@@ -109,14 +109,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Dispatched Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đã Gửi</div>
                                                 <div class="text-lg fw-bold"><?php echo $dtorders; ?></div>
                                             </div>
     
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="dispatched-orders.php">View Requests</a>
+                                        <a class="text-white stretched-link" href="dispatched-orders.php">Xem Yêu Cầu</a>
                                     </div>
                                 </div>
                             </div>
@@ -128,13 +128,13 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">In Transit Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đang Vận Chuyển</div>
                                                 <div class="text-lg fw-bold"><?php echo $intorders; ?></div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="intransit-orders.php">View Details</a>
+                                        <a class="text-white stretched-link" href="intransit-orders.php">Xem Chi Tiết</a>
                               
                                     </div>
                                 </div>
@@ -144,14 +144,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Out for Delivery Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đang Giao</div>
                                                 <div class="text-lg fw-bold"><?php echo $otforders; ?></div>
                                             </div>
                                  
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="outfordelivery-orders.php">View Details</a>
+                                        <a class="text-white stretched-link" href="outfordelivery-orders.php">Xem Chi Tiết</a>
                                     </div>
                                 </div>
                             </div>
@@ -160,14 +160,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Delivered Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đã Giao</div>
                                                 <div class="text-lg fw-bold"><?php echo $deliveredorders; ?></div>
                                             </div>
                                    
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="delivered-orders.php">View Details</a>
+                                        <a class="text-white stretched-link" href="delivered-orders.php">Xem Chi Tiết</a>
                                     </div>
                                 </div>
                             </div>
@@ -176,14 +176,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Registered Users</div>
+                                                <div class="text-white-75 small">Người Dùng Đã Đăng Ký</div>
                                                 <div class="text-lg fw-bold"><?php echo $tregusers; ?></div>
                                             </div>
     
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="registered-users.php">View Requests</a>
+                                        <a class="text-white stretched-link" href="registered-users.php">Xem Yêu Cầu</a>
                                     </div>
                                 </div>
                             </div>
@@ -195,14 +195,14 @@ $tregusers=$results1['totalusers'];
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="me-3">
-                                                <div class="text-white-75 small">Cancelled Orders</div>
+                                                <div class="text-white-75 small">Đơn Hàng Đã Hủy</div>
                                                 <div class="text-lg fw-bold"><?php echo $cancelledorders; ?></div>
                                             </div>
                                  
                                         </div>
                                     </div>
                                     <div class="card-footer d-flex align-items-center justify-content-between small">
-                                        <a class="text-white stretched-link" href="cancelled-orders.php">View Details</a>
+                                        <a class="text-white stretched-link" href="cancelled-orders.php">Xem Chi Tiết</a>
                                     </div>
                                 </div>
                             </div>

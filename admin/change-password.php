@@ -18,11 +18,11 @@ $num=mysqli_fetch_array($sql);
 if($num>0)
 {
  $con=mysqli_query($con,"update admin set password='".md5($_POST['newpassword'])."', updationDate='$currentTime' where username='".$_SESSION['alogin']."'");
-$_SESSION['msg']="Password Changed Successfully !!";
+$_SESSION['msg']="Mật khẩu đã được thay đổi thành công!";
 }
 else
 {
-$_SESSION['msg']="Old Password not match !!";
+$_SESSION['msg']="Mật khẩu cũ không khớp!";
 }
 }
 ?>
@@ -31,7 +31,7 @@ $_SESSION['msg']="Old Password not match !!";
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Admin| Change Password</title>
+	<title>Quản Trị | Thay Đổi Mật Khẩu</title>
 	<link type="text/css" href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link type="text/css" href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
 	<link type="text/css" href="css/theme.css" rel="stylesheet">
@@ -42,25 +42,25 @@ function valid()
 {
 if(document.chngpwd.password.value=="")
 {
-alert("Current Password Filed is Empty !!");
+alert("Trường mật khẩu hiện tại đang trống!");
 document.chngpwd.password.focus();
 return false;
 }
 else if(document.chngpwd.newpassword.value=="")
 {
-alert("New Password Filed is Empty !!");
+alert("Trường mật khẩu mới đang trống!");
 document.chngpwd.newpassword.focus();
 return false;
 }
 else if(document.chngpwd.confirmpassword.value=="")
 {
-alert("Confirm Password Filed is Empty !!");
+alert("Trường xác nhận mật khẩu đang trống!");
 document.chngpwd.confirmpassword.focus();
 return false;
 }
 else if(document.chngpwd.newpassword.value!= document.chngpwd.confirmpassword.value)
 {
-alert("Password and Confirm Password Field do not match  !!");
+alert("Mật khẩu và xác nhận mật khẩu không khớp!");
 document.chngpwd.confirmpassword.focus();
 return false;
 }
@@ -80,7 +80,7 @@ return true;
 
 						<div class="module">
 							<div class="module-head">
-								<h3>Admin Change Password</h3>
+								<h3>Thay Đổi Mật Khẩu Quản Trị</h3>
 							</div>
 							<div class="module-body">
 
@@ -96,24 +96,24 @@ return true;
 			<form class="form-horizontal row-fluid" name="chngpwd" method="post" onSubmit="return valid();">
 									
 <div class="control-group">
-<label class="control-label" for="basicinput">Current Password</label>
+<label class="control-label" for="basicinput">Mật Khẩu Hiện Tại</label>
 <div class="controls">
-<input type="password" placeholder="Enter your current Password"  name="password" class="span8 tip" required>
+<input type="password" placeholder="Nhập mật khẩu hiện tại của bạn"  name="password" class="span8 tip" required>
 </div>
 </div>
 
 
 <div class="control-group">
-<label class="control-label" for="basicinput">New Password</label>
+<label class="control-label" for="basicinput">Mật Khẩu Mới</label>
 <div class="controls">
-<input type="password" placeholder="Enter your new current Password"  name="newpassword" class="span8 tip" required>
+<input type="password" placeholder="Nhập mật khẩu mới của bạn"  name="newpassword" class="span8 tip" required>
 </div>
 </div>
 
 <div class="control-group">
-<label class="control-label" for="basicinput">Current Password</label>
+<label class="control-label" for="basicinput">Xác Nhận Mật Khẩu</label>
 <div class="controls">
-<input type="password" placeholder="Enter your new Password again"  name="confirmpassword" class="span8 tip" required>
+<input type="password" placeholder="Nhập lại mật khẩu mới"  name="confirmpassword" class="span8 tip" required>
 </div>
 </div>
 
@@ -124,7 +124,7 @@ return true;
 
 										<div class="control-group">
 											<div class="controls">
-												<button type="submit" name="submit" class="btn">Submit</button>
+												<button type="submit" name="submit" class="btn">Gửi</button>
 											</div>
 										</div>
 									</form>

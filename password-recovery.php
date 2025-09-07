@@ -13,22 +13,22 @@ if($num>0)
 {
 $query=mysqli_query($con,"update users set password='$newpassword' WHERE email='$username' and contactno='$cnumber'");
 
-echo "<script>alert('Password reset successfully.');</script>";
+echo "<script>alert('Đặt lại mật khẩu thành công.');</script>";
 echo "<script type='text/javascript'> document.location ='login.php'; </script>";
 }else{
-echo "<script>alert('Invalid Email or Reg Contact Number');</script>";
+echo "<script>alert('Email hoặc số điện thoại đăng ký không hợp lệ');</script>";
 echo "<script type='text/javascript'> document.location ='password-recovery.php'; </script>";
 }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping | User Sign up</title>
+        <title>Mua Sắm | Khôi Phục Mật Khẩu</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -42,7 +42,7 @@ function valid()
 {
  if(document.passwordrecovery.inputPassword.value!= document.passwordrecovery.cinputPassword.value)
 {
-alert("Password and Confirm Password Field do not match  !!");
+alert("Mật khẩu và xác nhận mật khẩu không khớp!!");
 document.passwordrecovery.cinputPassword.focus();
 return false;
 }
@@ -64,7 +64,7 @@ return true;
 
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">User Password Recovery </h1>
+                    <h1 class="display-4 fw-bolder">Khôi Phục Mật Khẩu Người Dùng</h1>
                    <!--  <p class="lead fw-normal text-white-50 mb-0">Login is required to make the order</p> -->
                 </div>
 
@@ -78,14 +78,14 @@ return true;
 <form method="post" name="passwordrecovery" onSubmit="return valid();">
 
        <div class="row mt-3">
-         <div class="col-2">Email Id</div>
+         <div class="col-2">Email</div>
          <div class="col-6"><input type="email" name="emailid" id="emailid" class="form-control"  required>
          </div>
           
      </div>
 
          <div class="row mt-3">
-         <div class="col-2">Reg. Contact No.</div>
+         <div class="col-2">Số ĐT Đăng Ký</div>
          <div class="col-6"><input type="text" name="phoneno" id="phoneno" class="form-control" required>
          </div>
           
@@ -93,18 +93,18 @@ return true;
 
 
           <div class="row mt-3">
-         <div class="col-2">Password</div>
+         <div class="col-2">Mật Khẩu</div>
          <div class="col-6"><input type="password" name="inputPassword" id="inputPassword" class="form-control" required></div>
      </div>
 
                <div class="row mt-3">
-         <div class="col-2">Password Recovery</div>
+         <div class="col-2">Xác Nhận Mật Khẩu</div>
          <div class="col-6"><input type="password" name="cinputPassword" id="cinputPassword" class="form-control" required></div>
      </div>
 
                <div class="row mt-3">
                  <div class="col-4">&nbsp;</div>
-         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" value="Submit" required></div>
+         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" value="Gửi" required></div>
      </div>
  </form>
               

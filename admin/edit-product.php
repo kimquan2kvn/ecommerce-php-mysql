@@ -21,7 +21,7 @@ if(isset($_POST['submit']))
     $updatedby=$_SESSION['aid'];
 
 $sql=mysqli_query($con,"update products set category='$category',subCategory='$subcat',productName='$productname',productCompany='$productcompany',productPrice='$productprice',productDescription='$productdescription',shippingCharge='$productscharge',productAvailability='$productavailability',productPriceBeforeDiscount='$productpricebd',lastUpdatedBy='$updatedby' where id='$pid'");
-echo "<script>alert('Product details updated successfully');</script>";
+echo "<script>alert('Chi tiết sản phẩm đã được cập nhật thành công');</script>";
 echo "<script>window.location.href='manage-products.php'</script>";
 }
 ?>
@@ -34,7 +34,7 @@ echo "<script>window.location.href='manage-products.php'</script>";
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Edit Product</title>
+        <title>Cổng Mua Sắm | Chỉnh Sửa Sản Phẩm</title>
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
         <script src="js/jquery-3.5.1.min.js"></script>
@@ -59,10 +59,10 @@ function getSubcat(val) {
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Edit Product</h1>
+                        <h1 class="mt-4">Chỉnh Sửa Sản Phẩm</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Edit Product</li>
+                            <li class="breadcrumb-item"><a href="dashboard.php">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Chỉnh Sửa Sản Phẩm</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-body">
@@ -76,7 +76,7 @@ while($row=mysqli_fetch_array($query))
 ?>                                 
 <form  method="post" enctype="multipart/form-data">                                
 <div class="row">
-<div class="col-2">Category Name</div>
+<div class="col-2">Tên Danh Mục</div>
 <div class="col-6">
 <select name="category" id="category" class="form-control" onChange="getSubcat(this.value);" required>
 <option value="<?php echo htmlentities($row['catid']);?>"><?php echo htmlentities($row['categoryName']);?></option> 
@@ -91,7 +91,7 @@ while($result=mysqli_fetch_array($ret))
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Sub Category name</div>
+<div class="col-2">Tên Danh Mục Phụ</div>
 <div class="col-6"><select   name="subcategory"  id="subcategory" class="form-control" required>
     <option value="<?php echo htmlentities($row['subid']);?>"><?php echo htmlentities($row['subcatname']);?>
 </select>
@@ -99,57 +99,57 @@ while($result=mysqli_fetch_array($ret))
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Name</div>
+<div class="col-2">Tên Sản Phẩm</div>
 <div class="col-6"><input type="text"    name="productName"  value="<?php echo htmlentities($row['productName']);?>" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Company</div>
+<div class="col-2">Công Ty Sản Phẩm</div>
 <div class="col-6"><input type="text"    name="productCompany"  value="<?php echo htmlentities($row['productCompany']);?>" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Price Before Discount</div>
+<div class="col-2">Giá Sản Phẩm Trước Giảm Giá</div>
 <div class="col-6"><input type="text"    name="productpricebd"  value="<?php echo htmlentities($row['productPriceBeforeDiscount']);?>" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Price After Discount(Selling Price)</div>
+<div class="col-2">Giá Sản Phẩm Sau Giảm Giá (Giá Bán)</div>
 <div class="col-6"><input type="text"    name="productprice"  value="<?php echo htmlentities($row['productPrice']);?>" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Description</div>
-<div class="col-6"><textarea  name="productDescription"  placeholder="Enter Product Description" rows="6" class="form-control"><?php echo $row['productDescription'];?></textarea>
+<div class="col-2">Mô Tả Sản Phẩm</div>
+<div class="col-6"><textarea  name="productDescription"  placeholder="Nhập mô tả sản phẩm" rows="6" class="form-control"><?php echo $row['productDescription'];?></textarea>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Shipping Charge</div>
+<div class="col-2">Phí Vận Chuyển Sản Phẩm</div>
 <div class="col-6"><input type="text"    name="productShippingcharge"  value="<?php echo htmlentities($row['shippingCharge']);?>" class="form-control" required>
 </select>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Availability</div>
+<div class="col-2">Tình Trạng Sản Phẩm</div>
 <div class="col-6"><select   name="productAvailability"  id="productAvailability" class="form-control" required>
 <?php $pa=$row['productAvailability'];
 if($pa=='In Stock'):
 ?>
-<option value="In Stock">In Stock</option>
-<option value="Out of Stock">Out of Stock</option>
+<option value="In Stock">Còn Hàng</option>
+<option value="Out of Stock">Hết Hàng</option>
 <?php else: ?>
-<option value="Out of Stock">Out of Stock</option>    
-<option value="In Stock">In Stock</option>
+<option value="Out of Stock">Hết Hàng</option>    
+<option value="In Stock">Còn Hàng</option>
 <?php endif; ?>
 </select>
 </select>
@@ -157,29 +157,29 @@ if($pa=='In Stock'):
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Featured Image</div>
+<div class="col-2">Hình Ảnh Nổi Bật Sản Phẩm</div>
 <div class="col-6"><img src="productimages/<?php echo htmlentities($row['productImage1']);?>" width="250"><br />
-    <a href="change-image1.php?id=<?php echo $row['pid'];?>">Change Image</a>
+    <a href="change-image1.php?id=<?php echo $row['pid'];?>">Thay Đổi Hình Ảnh</a>
 </div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Image 2</div>
+<div class="col-2">Hình Ảnh Sản Phẩm 2</div>
 <div class="col-6"><img src="productimages/<?php echo htmlentities($row['productImage2']);?>" width="250"><br />
-    <a href="change-image2.php?id=<?php echo $row['pid'];?>">Change Image</a>
+    <a href="change-image2.php?id=<?php echo $row['pid'];?>">Thay Đổi Hình Ảnh</a>
 </div>
 </div>
 
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Product Image 3</div>
+<div class="col-2">Hình Ảnh Sản Phẩm 3</div>
 <div class="col-6"><img src="productimages/<?php echo htmlentities($row['productImage3']);?>" width="250"><br />
-    <a href="change-image3.php?id=<?php echo $row['pid'];?>">Change Image</a>
+    <a href="change-image3.php?id=<?php echo $row['pid'];?>">Thay Đổi Hình Ảnh</a>
 </div>
 </div>
 
 <div class="row">
-<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Update</button></div>
+<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Cập Nhật</button></div>
 </div>
 
 </form>

@@ -17,7 +17,7 @@ header('location:logout.php');
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shooping Portal | Manage All Orders</title>
+        <title>Cổng Mua Sắm | Quản Lý Tất Cả Đơn Hàng</title>
         <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
@@ -29,38 +29,38 @@ header('location:logout.php');
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Manage All Orders</h1>
+                        <h1 class="mt-4">Quản Lý Tất Cả Đơn Hàng</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Manage All Orders</li>
+                            <li class="breadcrumb-item"><a href="dashboard.php">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Quản Lý Tất Cả Đơn Hàng</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-header">
                                 <i class="fas fa-table me-1"></i>
-                               All Order Details
+                               Chi Tiết Tất Cả Đơn Hàng
                             </div>
                             <div class="card-body">
                                 <table id="datatablesSimple">
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Order No.</th>
-                                            <th>Order By</th>
-                                            <th>Order Amount</th>
-                                            <th>Order Date</th>
-                                            <th>Order Status</th>
-                                            <th>Action</th>
+                                            <th>Số Đơn Hàng</th>
+                                            <th>Đặt Bởi</th>
+                                            <th>Số Tiền</th>
+                                            <th>Ngày Đặt</th>
+                                            <th>Trạng Thái</th>
+                                            <th>Hành Động</th>
                                         </tr>
                                     </thead>
                                     <tfoot>
                                         <tr>
                                             <th>#</th>
-                                            <th>Order No.</th>
-                                            <th>Order By</th>
-                                            <th>Order Amount</th>
-                                            <th>Order Date</th>
-                                            <th>Order Status</th>
-                                            <th>Action</th>
+                                            <th>Số Đơn Hàng</th>
+                                            <th>Đặt Bởi</th>
+                                            <th>Số Tiền</th>
+                                            <th>Ngày Đặt</th>
+                                            <th>Trạng Thái</th>
+                                            <th>Hành Động</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
@@ -80,7 +80,7 @@ while($row=mysqli_fetch_array($query))
                                             <td><?php echo htmlentities($row['orderStatus']);?></td>
                                             <td>
                                             <a href="order-details.php?orderid=<?php echo $row['id']?>" target="_blank">
-                                                <i class="fas fa-file fa-2x" title="View Order Details"></i></a></td>
+                                                <i class="fas fa-file fa-2x" title="Xem Chi Tiết Đơn Hàng"></i></a></td>
                                         </tr>
                                         <?php $cnt=$cnt+1; } ?>
                                        

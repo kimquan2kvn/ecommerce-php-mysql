@@ -56,7 +56,7 @@ body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 ul {
   margin: 0;
@@ -73,6 +73,13 @@ a:focus {
 img[src="assets/images/blank.gif"] {
   background: url("../images/ajax.gif") no-repeat scroll center center #ffffff;
 }
+button.search-button {
+  border: none !important;
+}
+button.search-button:hover {
+  background-color: #3498db !important;
+}
+
 @font-face {
   font-family: 'FjallaOneRegular';
   src: url('../fonts/fjalla/fjallaone-regular.eot');
@@ -1073,6 +1080,7 @@ a {
   border-radius: 5px 0 0 5px;
   padding: 13px;
   width: 67%;
+  border: none !important;
 }
 .main-header .top-search-holder .search-area .categories-filter {
   border-right: 1px solid #E0E0E0;
@@ -1114,7 +1122,9 @@ a {
   font-family: 'FjallaOneRegular';
   line-height: 30px;
 }
+
 .main-header .top-search-holder .search-area .search-button {
+  border: none !important;
   -webkit-border-radius: 0px;
   -moz-border-radius: 0px;
   border-radius: 0px;
@@ -1561,7 +1571,7 @@ a {
 .sidebar .sidebar-module-container .sidebar-widget .sidebar-widget-body .accordion .accordion-group .accordion-heading .accordion-toggle {
   clear: both;
   display: block;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 300;
   line-height: 36px;
@@ -1666,7 +1676,7 @@ a {
 .sidebar .sidebar-module-container .sidebar-widget .sidebar-widget-body .list li {
   clear: both;
   display: block;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 300;
   line-height: 36px;
@@ -2739,7 +2749,7 @@ a {
 }
 .cnt-strip .new-label .text {
   color: #fff;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: normal;
   line-height: 22px;
@@ -3097,7 +3107,7 @@ a {
 .breadcrumb ul li:after {
   color: #666666;
   content: "/";
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 24px;
   margin-left: 9px;
@@ -3109,7 +3119,7 @@ a {
 }
 .breadcrumb ul li a {
   color: #666666;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 24px;
   font-weight: 500;
@@ -3210,7 +3220,7 @@ a {
   -moz-border-radius: 0;
   border-radius: 0;
   color: #666666;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   line-height: 18px;
   border: none !important;
   padding: 0px;
@@ -3221,14 +3231,14 @@ a {
 }
 .filters-container .lbl-cnt {
   color: #666666;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 24px;
 }
 .filters-container .lbl-cnt .lbl {
   color: #666666;
   display: inline-block;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 24px;
   margin-right: 10px;
@@ -3283,7 +3293,7 @@ a {
 .filters-container .pagination-container ul li a {
   color: #666666;
   display: inline-block;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   line-height: 20px;
   padding: 0 3px;
@@ -3780,7 +3790,7 @@ a {
 }
 .product-tabs .tab-content .tab-pane .product-reviews .reviews .review {
   margin-bottom: 20px;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   text-transform: none;
 }
 .product-tabs .tab-content .tab-pane .product-reviews .reviews .review .review-title {
@@ -4607,7 +4617,7 @@ a {
   background: rgba(0, 0, 0, 0);
 }
 .checkout-box .checkout-steps .checkout-step-01 .already-registered-login form .form-group .info-title {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: normal;
   margin-bottom: 10px;
   font-size: 14px;
@@ -4782,7 +4792,7 @@ a {
   text-transform: uppercase;
 }
 .shopping-cart .shopping-cart-table table tbody tr .cart-product-name-info .cart-product-info span span {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   text-transform: lowercase;
   margin-left: 14px;
@@ -4811,7 +4821,7 @@ a {
   display: block;
 }
 .shopping-cart .estimate-ship-tax table thead tr th p {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   color: #666666;
   font-weight: normal;
@@ -5195,4 +5205,7 @@ a {
 }
 .body-content .sign-in-page .register-form .form-group {
   margin-bottom: 25px;
+}
+.breadcrumb-inner li {
+  min-width: 90px !important;
 }

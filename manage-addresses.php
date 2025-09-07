@@ -22,24 +22,24 @@ $scountry=$_POST['scountry'];
 $sql=mysqli_query($con,"insert into addresses(userId,billingAddress,biilingCity,billingState,billingPincode,billingCountry,shippingAddress,shippingCity,shippingState,shippingPincode,shippingCountry) values('$uid','$baddress','$bcity','$bstate','$bpincode','$bcountry','$saddress','$scity','$sstate','$spincode','$scountry')");
 if($sql)
 {
-    echo "<script>alert('You Address added successfully');</script>";
+    echo "<script>alert('Địa chỉ của bạn đã được thêm thành công');</script>";
     echo "<script type='text/javascript'> document.location ='manage-addresses.php'; </script>";
 }
 else{
-echo "<script>alert('Something went wrong. Please try again.');</script>";
+echo "<script>alert('Có lỗi xảy ra. Vui lòng thử lại.');</script>";
     echo "<script type='text/javascript'> document.location ='manage-addresses.php'; </script>";
 }
 }
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Checkout</title>
+        <title>Cổng Mua Sắm | Quản Lý Địa Chỉ</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -58,7 +58,7 @@ echo "<script>alert('Something went wrong. Please try again.');</script>";
 
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Already Listed Addresses</h1>
+                    <h1 class="display-4 fw-bolder">Các Địa Chỉ Đã Lưu</h1>
                 </div>
 
             </div>
@@ -70,13 +70,13 @@ echo "<script>alert('Something went wrong. Please try again.');</script>";
 
 
 
-<h5>Already Listed Addresses</h5>
+<h5>Các Địa Chỉ Đã Lưu</h5>
 <?php 
 $uid=$_SESSION['id'];
 $query=mysqli_query($con,"select * from addresses where userId='$uid'");
 $count=mysqli_num_rows($query);
 if($count==0):
-echo "<font color='red'>No addresses Found.</font>";
+echo "<font color='red'>Không tìm thấy địa chỉ nào.</font>";
 else:
  ?>
  <form method="post">
@@ -86,16 +86,16 @@ else:
       <table class="table">
             <thead>
                 <tr>
-                    <th colspan="4"><h5>Billing Address</h5></th>
+                    <th colspan="4"><h5>Địa Chỉ Thanh Toán</h5></th>
                 </tr>
             </thead>
             <tr>
                 <thead>
-                    <th width="250">Adresss</th>
-                    <th>City</th>
-                    <th>State</th>
-                    <th>Pincode</th>
-                    <th>Country</th>
+                    <th width="250">Địa Chỉ</th>
+                    <th>Thành Phố</th>
+                    <th>Tỉnh</th>
+                    <th>Mã Bưu Điện</th>
+                    <th>Quốc Gia</th>
             
                 </thead>
             </tr>
@@ -106,16 +106,16 @@ else:
           <table class="table">
             <thead>
                 <tr>
-                    <th colspan="4"><h5>Shipping Address</h5></th>
+                    <th colspan="4"><h5>Địa Chỉ Giao Hàng</h5></th>
                 </tr>
             </thead>
             <tr>
                 <thead>
-                    <th width="250">Adresss</th>
-                    <th>City</th>
-                    <th>State</th>
-                    <th>Pincode</th>
-                    <th>Country</th>
+                    <th width="250">Địa Chỉ</th>
+                    <th>Thành Phố</th>
+                    <th>Tỉnh</th>
+                    <th>Mã Bưu Điện</th>
+                    <th>Quốc Gia</th>
             
                 </thead>
             </tr>
@@ -170,15 +170,15 @@ else:
         <!--Billing Addresss --->
         <div class="col-6">
                <div class="row">
-         <div class="col-9" align="center"><h5>New Billing Address</h5><br /></div>
+         <div class="col-9" align="center"><h5>Địa Chỉ Thanh Toán Mới</h5><br /></div>
          <hr />
      </div>
      <div class="row">
-         <div class="col-3">Address</div>
+         <div class="col-3">Địa Chỉ</div>
          <div class="col-6"><input type="text" name="baddress" id="baddress" class="form-control" required ></div>
      </div>
        <div class="row mt-3">
-         <div class="col-3">City</div>
+         <div class="col-3">Thành Phố</div>
          <div class="col-6"><input type="text" name="bcity" id="bcity"  class="form-control" required>
          </div>
           
@@ -186,51 +186,51 @@ else:
      </div>
 
        <div class="row mt-3">
-         <div class="col-3">State</div>
+         <div class="col-3">Tỉnh</div>
          <div class="col-6"><input type="text" name="bstate" id="bstate" class="form-control" required></div>
      </div>
 
           <div class="row mt-3">
-         <div class="col-3">Pincode</div>
-         <div class="col-6"><input type="text" name="bpincode" id="bpincode" pattern="[0-9]+" title="only numbers" maxlength="6" class="form-control" required></div>
+         <div class="col-3">Mã Bưu Điện</div>
+         <div class="col-6"><input type="text" name="bpincode" id="bpincode" pattern="[0-9]+" title="Chỉ được nhập số" maxlength="6" class="form-control" required></div>
      </div>
 
            <div class="row mt-3">
-         <div class="col-3">Country</div>
+         <div class="col-3">Quốc Gia</div>
          <div class="col-6"><input type="text" name="bcountry" id="bcountry" class="form-control" required></div>
      </div>
  </div>
         <!--Shipping Addresss --->
         <div class="col-6">
                <div class="row">
-         <div class="col-9" align="center"><h5>New Shipping Address</h5> 
+         <div class="col-9" align="center"><h5>Địa Chỉ Giao Hàng Mới</h5> 
             <input type="checkbox" name="adcheck" value="1"/>
-            <small>Shipping Adress same as billing Address</small></div>
+            <small>Địa chỉ giao hàng giống địa chỉ thanh toán</small></div>
          <hr />
      </div>
      <div class="row">
-         <div class="col-3">Address</div>
+         <div class="col-3">Địa Chỉ</div>
          <div class="col-6"><input type="text" name="saddress"  id="saddress" class="form-control" required ></div>
      </div>
        <div class="row mt-3">
-         <div class="col-3">City</div>
+         <div class="col-3">Thành Phố</div>
          <div class="col-6"><input type="text" name="scity" id="scity" class="form-control" required>
          </div>
           
      </div>
 
        <div class="row mt-3">
-         <div class="col-3">State</div>
+         <div class="col-3">Tỉnh</div>
          <div class="col-6"><input type="text" name="sstate" id="sstate" class="form-control" required></div>
      </div>
 
           <div class="row mt-3">
-         <div class="col-3">Pincode</div>
-         <div class="col-6"><input type="text" name="spincode" id="spincode" pattern="[0-9]+" title="only numbers" maxlength="6" class="form-control" required></div>
+         <div class="col-3">Mã Bưu Điện</div>
+         <div class="col-6"><input type="text" name="spincode" id="spincode" pattern="[0-9]+" title="Chỉ được nhập số" maxlength="6" class="form-control" required></div>
      </div>
 
            <div class="row mt-3">
-         <div class="col-3">Country</div>
+         <div class="col-3">Quốc Gia</div>
          <div class="col-6"><input type="text" name="scountry" id="scountry" class="form-control" required></div>
      </div>
 
@@ -238,7 +238,7 @@ else:
  </div>
          <div class="row mt-3">
                  <div class="col-5">&nbsp;</div>
-         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" value="Add" required></div>
+         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" value="Thêm" required></div>
      </div>
 
 </div>

@@ -13,10 +13,10 @@ if(isset($_GET['action']) && $_GET['action']=="add"){
 		if(mysqli_num_rows($query_p)!=0){
 			$row_p=mysqli_fetch_array($query_p);
 			$_SESSION['cart'][$row_p['id']]=array("quantity" => 1, "price" => $row_p['productPrice']);
-						echo "<script>alert('Product has been added to the cart')</script>";
+						echo "<script>alert('Sản phẩm đã được thêm vào giỏ hàng')</script>";
 		echo "<script type='text/javascript'> document.location ='my-cart.php'; </script>";
 		}else{
-			$message="Product ID is invalid";
+			$message="Mã sản phẩm không hợp lệ";
 		}
 	}
 }
@@ -29,14 +29,14 @@ header('location:login.php');
 else
 {
 mysqli_query($con,"insert into wishlist(userId,productId) values('".$_SESSION['id']."','".$_GET['pid']."')");
-echo "<script>alert('Product aaded in wishlist');</script>";
+echo "<script>alert('Sản phẩm đã được thêm vào danh sách yêu thích');</script>";
 header('location:my-wishlist.php');
 
 }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 	<head>
 		<!-- Meta -->
 		<meta charset="utf-8">
@@ -47,7 +47,7 @@ header('location:my-wishlist.php');
 	    <meta name="keywords" content="MediaCenter, Template, eCommerce">
 	    <meta name="robots" content="all">
 
-	    <title>Product Category</title>
+	    <title>Kết Quả Tìm Kiếm</title>
 
 	    <!-- Bootstrap Core CSS -->
 	    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -112,7 +112,7 @@ header('location:my-wishlist.php');
 	            <!-- ================================== TOP NAVIGATION ================================== -->
 <div class="side-menu animate-dropdown outer-bottom-xs">       
 <div class="side-menu animate-dropdown outer-bottom-xs">
-    <div class="head"><i class="icon fa fa-align-justify fa-fw"></i>Sub Categories</div>        
+    <div class="head"><i class="icon fa fa-align-justify fa-fw"></i>Danh Mục Con</div>        
     <nav class="yamm megamenu-horizontal" role="navigation">
   
         <ul class="nav">
@@ -132,12 +132,12 @@ while($row=mysqli_fetch_array($sql))
 </div>
 </div><!-- /.side-menu -->
 <!-- ================================== TOP NAVIGATION : END ================================== -->	            <div class="sidebar-module-container">
-	            	<h3 class="section-title">shop by</h3>
+	            	<h3 class="section-title">Mua Sắm Theo</h3>
 	            	<div class="sidebar-filter">
 		            	<!-- ============================================== SIDEBAR CATEGORY ============================================== -->
 <div class="sidebar-widget wow fadeInUp outer-bottom-xs ">
 	<div class="widget-header m-t-20">
-		<h4 class="widget-title">Category</h4>
+		<h4 class="widget-title">Danh Mục</h4>
 	</div>
 	<div class="sidebar-widget-body m-t-10">
 	         <?php $sql=mysqli_query($con,"select id,categoryName  from category");
@@ -215,8 +215,8 @@ while ($row=mysqli_fetch_array($ret))
 
 			<div class="product-price">	
 				<span class="price">
-					Rs. <?php echo htmlentities($row['productPrice']);?>			</span>
-										     <span class="price-before-discount">Rs.<?php echo htmlentities($row['productPriceBeforeDiscount']);?></span>
+					<?php echo number_format($row['productPrice']); ?> VNĐ			</span>
+										     <span class="price-before-discount"><?php echo number_format($row['productPriceBeforeDiscount']); ?> VNĐ</span>
 									
 			</div><!-- /.product-price -->
 			
@@ -230,15 +230,15 @@ while ($row=mysqli_fetch_array($ret))
 								<i class="fa fa-shopping-cart"></i>													
 							</button>
 							<a href="category.php?page=product&action=add&id=<?php echo $row['id']; ?>">
-							<button class="btn btn-primary" type="button">Add to cart</button></a>
+			<button class="btn btn-primary" type="button">Thêm Vào Giỏ</button></a>
 								<?php } else {?>
-							<div class="action" style="color:red">Out of Stock</div>
+							<!-- <div class="action" style="color:red">Hết Hàng</div> -->
 					<?php } ?>
 													
 						</li>
 	                   
 		                <li class="lnk wishlist">
-							<a class="add-to-cart" href="category.php?pid=<?php echo htmlentities($row['id'])?>&&action=wishlist" title="Wishlist">
+							<a class="add-to-cart" href="category.php?pid=<?php echo htmlentities($row['id'])?>&&action=wishlist" title="Danh sách yêu thích">
 								 <i class="icon fa fa-heart"></i>
 							</a>
 						</li>
@@ -252,7 +252,7 @@ while ($row=mysqli_fetch_array($ret))
 		</div>
 	  <?php } } else {?>
 	
-		<div class="col-sm-6 col-md-4 wow fadeInUp"> <h3>No Product Found</h3>
+		<div class="col-sm-6 col-md-4 wow fadeInUp"> <h3>Không Tìm Thấy Sản Phẩm</h3>
 		</div>
 		
 <?php } ?>	

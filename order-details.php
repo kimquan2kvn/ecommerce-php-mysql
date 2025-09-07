@@ -5,7 +5,7 @@ include('includes/config.php');
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 	<head>
 		<!-- Meta -->
 		<meta charset="utf-8">
@@ -16,7 +16,7 @@ include('includes/config.php');
 	    <meta name="keywords" content="MediaCenter, Template, eCommerce">
 	    <meta name="robots" content="all">
 
-	    <title>Order History</title>
+	    <title>Lịch Sử Đơn Hàng</title>
 	    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	    <link rel="stylesheet" href="assets/css/main.css">
 	    <link rel="stylesheet" href="assets/css/red.css">
@@ -68,8 +68,8 @@ popUpWin = open(URLStr,'popUpWin', 'toolbar=no,location=no,directories=no,status
 	<div class="container">
 		<div class="breadcrumb-inner">
 			<ul class="list-inline list-unstyled">
-				<li><a href="#">Home</a></li>
-				<li class='active'>Shopping Cart</li>
+				<li><a href="index.php">Trang Chủ</a></li>
+				<li class='active'>Chi Tiết Đơn Hàng</li>
 			</ul>
 		</div><!-- /.breadcrumb-inner -->
 	</div><!-- /.container -->
@@ -87,15 +87,15 @@ popUpWin = open(URLStr,'popUpWin', 'toolbar=no,location=no,directories=no,status
 			<thead>
 				<tr>
 					<th class="cart-romove item">#</th>
-					<th class="cart-description item">Image</th>
-					<th class="cart-product-name item">Product Name</th>
+					<th class="cart-description item">Hình Ảnh</th>
+					<th class="cart-product-name item">Tên Sản Phẩm</th>
 			
-					<th class="cart-qty item">Quantity</th>
-					<th class="cart-sub-total item">Price Per unit</th>
-					<th class="cart-total item">Grandtotal</th>
-					<th class="cart-total item">Payment Method</th>
-					<th class="cart-description item">Order Date</th>
-					<th class="cart-total last-item">Action</th>
+					<th class="cart-qty item">Số Lượng</th>
+					<th class="cart-sub-total item">Giá Mỗi Đơn Vị</th>
+					<th class="cart-total item">Tổng Cộng</th>
+					<th class="cart-total item">Phương Thức Thanh Toán</th>
+					<th class="cart-description item">Ngày Đặt Hàng</th>
+					<th class="cart-total last-item">Hành Động</th>
 				</tr>
 			</thead><!-- /thead -->
 			
@@ -128,17 +128,17 @@ while($row=mysqli_fetch_array($query))
 					<td class="cart-product-quantity">
 						<?php echo $qty=$row['qty']; ?>   
 		            </td>
-					<td class="cart-product-sub-total"><?php echo $price=$row['pprice']; ?>  </td>
-					<td class="cart-product-grand-total"><?php echo $qty*$price;?></td>
+					<td class="cart-product-sub-total"><?php echo number_format($price=$row['pprice']); ?> VNĐ</td>
+					<td class="cart-product-grand-total"><?php echo number_format($qty*$price);?> VNĐ</td>
 					<td class="cart-product-sub-total"><?php echo $row['paym']; ?>  </td>
 					<td class="cart-product-sub-total"><?php echo $row['odate']; ?>  </td>
 					
 					<td>
- <a href="javascript:void(0);" onClick="popUpWindow('track-order.php?oid=<?php echo htmlentities($row['orderid']);?>');" title="Track order">
-					Track</td>
+ <a href="javascript:void(0);" onClick="popUpWindow('track-order.php?oid=<?php echo htmlentities($row['orderid']);?>');" title="Theo dõi đơn hàng">
+					Theo Dõi</td>
 				</tr>
 <?php $cnt=$cnt+1;} } else { ?>
-				<tr><td colspan="8">Either order id or  Registered email id is invalid</td></tr>
+				<tr><td colspan="8">Mã đơn hàng hoặc email đăng ký không hợp lệ</td></tr>
 				<?php } ?>
 			</tbody><!-- /tbody -->
 		</table><!-- /table -->

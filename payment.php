@@ -29,21 +29,21 @@ $result = mysqli_multi_query($con, $sql);
 if ($query) {
 unset($_SESSION['address']);
 unset($_SESSION['gtotal']);    
-echo '<script>alert("Your order successfully placed. Order number is "+"'.$orderno.'")</script>';
+echo '<script>alert("Đơn hàng của bạn đã được đặt thành công. Số đơn hàng là: '.$orderno.'")</script>';
     echo "<script type='text/javascript'> document.location ='my-orders.php'; </script>";
 } } else{
-echo "<script>alert('Something went wrong. Please try again');</script>";
+echo "<script>alert('Có lỗi xảy ra. Vui lòng thử lại');</script>";
     echo "<script type='text/javascript'> document.location ='payment.php'; </script>";
 } }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping | Payment</title>
+        <title>Mua Sắm | Thanh Toán</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -62,7 +62,7 @@ echo "<script>alert('Something went wrong. Please try again');</script>";
 
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Payment</h1>
+                    <h1 class="display-4 fw-bolder">Thanh Toán</h1>
                 </div>
 
             </div>
@@ -74,33 +74,33 @@ echo "<script>alert('Something went wrong. Please try again');</script>";
 
 <form method="post" name="signup">
      <div class="row">
-         <div class="col-2">Total Payment</div>
-         <div class="col-6"><input type="text" name="totalamount" value="<?php echo  $_SESSION['gtotal'];?>" class="form-control" readonly ></div>
+         <div class="col-2">Tổng Thanh Toán</div>
+         <div class="col-6"><input type="text" name="totalamount" value="<?php echo number_format($_SESSION['gtotal']);?> VNĐ" class="form-control" readonly ></div>
      </div>
        <div class="row mt-3">
-         <div class="col-2">Payment Type</div>
+         <div class="col-2">Loại Thanh Toán</div>
          <div class="col-6">
 
             <select class="form-control" name="paymenttype" id="paymenttype" required>
-                <option value="">Select</option>
-                <option value="e-Wallet">E-Wallet</option>
-                <option value="Internet Banking">Internet Banking</option>
-                <option value="Debit/Credit Card">Debit/Credit Card</option>
-                <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                <option value="">Chọn</option>
+                <option value="e-Wallet">Ví Điện Tử</option>
+                <option value="Internet Banking">Ngân Hàng Trực Tuyến</option>
+                <option value="Debit/Credit Card">Thẻ Ghi Nợ/Tín Dụng</option>
+                <option value="Cash on Delivery">Thanh Toán Khi Nhận Hàng (COD)</option>
             </select>
          </div>
           
      </div>
 
        <div class="row mt-3" id="txnno">
-         <div class="col-2">Transaction Number</div>
+         <div class="col-2">Số Giao Dịch</div>
          <div class="col-6"><input type="text" name="txnnumber" id="txnnumber" class="form-control" maxlength="50"></div>
      </div>
 
 
                <div class="row mt-3">
                  <div class="col-4">&nbsp;</div>
-         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" required></div>
+         <div class="col-6"><input type="submit" name="submit" id="submit" class="btn btn-primary" value="Đặt Hàng" required></div>
      </div>
  </form>
               

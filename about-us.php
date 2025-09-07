@@ -3,13 +3,13 @@ include_once('includes/config.php');
 error_reporting(0);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Category wise Shop </title>
+        <title>Cổng Mua Sắm | Cửa Hàng Theo Danh Mục</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -25,7 +25,7 @@ error_reporting(0);
             <div class="container px-4 px-lg-5 my-5">
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">About Us</h1>
+                    <h1 class="display-4 fw-bolder">Giới Thiệu</h1>
         
                 </div>
             </div>
@@ -35,8 +35,8 @@ error_reporting(0);
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
 
-E-commerce is revolutionizing the way we all shop in India. Why do you want to hop from one store to another in search of the latest phone when you can find it on the Internet in a single click? Not only mobiles. Flipkart houses everything you can possibly imagine, from trending electronics like laptops, tablets, smartphones, and mobile accessories to in-vogue fashion staples like shoes, clothing and lifestyle accessories; from modern furniture like sofa sets, dining tables, and wardrobes to appliances that make your life easy like washing machines, TVs, ACs, mixer grinder juicers and other time-saving kitchen and small appliances; from home furnishings like cushion covers, mattresses and bedsheets to toys and musical instruments, we got them all covered. You name it, and you can stay assured about finding them all here. For those of you with erratic working hours, Flipkart is your best bet. Shop in your PJs, at night or in the wee hours of the morning. This e-commerce never shuts down.
-<br />What's more, with our year-round shopping festivals and events, our prices are irresistible. We're sure you'll find yourself picking up more than what you had in mind. If you are wondering why you should shop from Flipkart when there are multiple options available to you, well, the below will answer your question.
+Thương mại điện tử đang cách mạng hóa cách thức mua sắm của chúng ta tại Việt Nam. Tại sao bạn phải đi từ cửa hàng này đến cửa hàng khác để tìm kiếm chiếc điện thoại mới nhất khi bạn có thể tìm thấy nó trên Internet chỉ với một cú nhấp chuột? Không chỉ điện thoại di động. Cửa hàng của chúng tôi có mọi thứ bạn có thể tưởng tượng, từ các thiết bị điện tử thịnh hành như laptop, máy tính bảng, smartphone và phụ kiện di động đến các sản phẩm thời trang như giày dép, quần áo và phụ kiện lifestyle; từ nội thất hiện đại như bộ sofa, bàn ăn và tủ quần áo đến các thiết bị giúp cuộc sống của bạn dễ dàng hơn như máy giặt, TV, điều hòa, máy xay sinh tố và các thiết bị nhà bếp tiết kiệm thời gian khác; từ đồ nội thất gia đình như vỏ gối, nệm và ga giường đến đồ chơi và nhạc cụ, chúng tôi đều có đầy đủ. Bạn chỉ cần nói ra, và bạn có thể yên tâm về việc tìm thấy tất cả ở đây. Đối với những người có giờ làm việc bất thường, cửa hàng của chúng tôi là lựa chọn tốt nhất. Mua sắm trong đồ ngủ, vào ban đêm hoặc vào những giờ sáng sớm. Thương mại điện tử này không bao giờ đóng cửa.
+<br />Hơn nữa, với các lễ hội mua sắm và sự kiện quanh năm, giá cả của chúng tôi không thể cưỡng lại. Chúng tôi chắc chắn bạn sẽ thấy mình mua nhiều hơn những gì bạn đã nghĩ. Nếu bạn đang thắc mắc tại sao nên mua sắm từ chúng tôi khi có nhiều lựa chọn khác, thì những điều dưới đây sẽ trả lời câu hỏi của bạn.
 
                 </div>
             </div>

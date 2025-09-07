@@ -1,3 +1,16 @@
+
+
+<style>
+.header-nav .nav.navbar-nav li a {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500;
+}
+
+.header-nav .nav.navbar-nav {
+    font-family: 'Poppins', sans-serif;
+}
+</style>
+
 <div class="header-nav animate-dropdown">
     <div class="container">
         <div class="yamm navbar navbar-default" role="navigation">
@@ -14,7 +27,7 @@
 	<div class="nav-outer">
 		<ul class="nav navbar-nav">
 			<li class="active dropdown yamm-fw">
-				<a href="index.php" data-hover="dropdown" class="dropdown-toggle">Home</a>
+				<a href="index.php" data-hover="dropdown" class="dropdown-toggle">Trang chủ</a>
 				
 			</li>
               <?php $sql=mysqli_query($con,"select id,categoryName  from category limit 6");
@@ -29,7 +42,7 @@ while($row=mysqli_fetch_array($sql))
 			<?php } ?>
 
 			<li class="dropdown yamm">
-				<a href="admin/" style="color:#000"> Admin Login</a>
+				<a href="admin/" style="color:#000; font-family: 'Poppins', sans-serif;"> Đăng Nhập Admin</a>
 			
 			</li>
 		</ul><!-- /.navbar-nav -->

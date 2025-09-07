@@ -12,7 +12,7 @@ $category=$_POST['category'];
 $subcat=$_POST['subcategory'];
 $createdby=$_SESSION['aid'];
 $sql=mysqli_query($con,"insert into subcategory(categoryid,subcategoryName,createdBy) values('$category','$subcat','$createdby')");
-echo "<script>alert('Sub-Category added successfully');</script>";
+echo "<script>alert('Danh mục phụ đã được thêm thành công');</script>";
 echo "<script>window.location.href='manage-subcategories.php'</script>";
 
 }
@@ -27,7 +27,7 @@ echo "<script>window.location.href='manage-subcategories.php'</script>";
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Add Subcategories</title>
+        <title>Cổng Mua Sắm | Thêm Danh Mục Phụ</title>
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
     </head>
@@ -38,19 +38,19 @@ echo "<script>window.location.href='manage-subcategories.php'</script>";
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Add Sub-Category</h1>
+                        <h1 class="mt-4">Thêm Danh Mục Phụ</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Add Sub-Category</li>
+                            <li class="breadcrumb-item"><a href="dashboard.php">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Thêm Danh Mục Phụ</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-body">
 <form  method="post">                                
 <div class="row">
-<div class="col-2">Category Name</div>
+<div class="col-2">Tên Danh Mục</div>
 <div class="col-4">
 <select name="category" class="form-control" required>
-<option value="">Select Category</option> 
+<option value="">Chọn Danh Mục</option> 
 <?php $query=mysqli_query($con,"select * from category");
 while($row=mysqli_fetch_array($query))
 {?>
@@ -62,12 +62,12 @@ while($row=mysqli_fetch_array($query))
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-2">Sub Category name</div>
-<div class="col-4"><input type="text" placeholder="Enter SubCategory Name"  name="subcategory" class="form-control" required></div>
+<div class="col-2">Tên Danh Mục Phụ</div>
+<div class="col-4"><input type="text" placeholder="Nhập Tên Danh Mục Phụ"  name="subcategory" class="form-control" required></div>
 </div>
 
 <div class="row">
-<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Submit</button></div>
+<div class="col-2"><button type="submit" name="submit" class="btn btn-primary">Gửi</button></div>
 </div>
 
 </form>

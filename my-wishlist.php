@@ -29,14 +29,14 @@ if(isset($_GET['action']) && $_GET['action']=="add"){
 header('location:my-wishlist.php');
 }
 		else{
-			$message="Product ID is invalid";
+			$message="ID sản phẩm không hợp lệ";
 		}
 	}
 }
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 	<head>
 		<!-- Meta -->
 		<meta charset="utf-8">
@@ -47,7 +47,7 @@ header('location:my-wishlist.php');
 	    <meta name="keywords" content="MediaCenter, Template, eCommerce">
 	    <meta name="robots" content="all">
 
-	    <title>My Wishlist</title>
+	    <title>Danh Sách Yêu Thích</title>
 	    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	    
 	    <!-- Customizable CSS -->
@@ -97,8 +97,8 @@ header('location:my-wishlist.php');
 	<div class="container">
 		<div class="breadcrumb-inner">
 			<ul class="list-inline list-unstyled">
-				<li><a href="home.html">Home</a></li>
-				<li class='active'>Wishlish</li>
+				<li><a href="index.php">Trang Chủ</a></li>
+				<li class='active'>Danh Sách Yêu Thích</li>
 			</ul>
 		</div><!-- /.breadcrumb-inner -->
 	</div><!-- /.container -->
@@ -113,7 +113,7 @@ header('location:my-wishlist.php');
 		<table class="table">
 			<thead>
 				<tr>
-					<th colspan="4">my wishlist</th>
+					<th colspan="4">Danh sách yêu thích của tôi</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -138,27 +138,24 @@ $num=mysqli_num_rows($rt);
 						<div class="rating">
 							<i class="fa fa-star rate"></i>
 							<i class="fa fa-star rate"></i>
-							<i class="fa fa-star rate"></i>
-							<i class="fa fa-star rate"></i>
 							<i class="fa fa-star non-rate"></i>
-							<span class="review">( <?php echo htmlentities($num);?> Reviews )</span>
+							<span class="review">( <?php echo htmlentities($num);?> Đánh giá )</span>
 						</div>
 						<?php } ?>
-						<div class="price">Rs. 
-							<?php echo htmlentities($row['pprice']);?>.00
-							<span>$900.00</span>
+						<div class="price"><?php echo number_format(htmlentities($row['pprice']));?> VNĐ
+							<span><?php echo number_format(900000);?> VNĐ</span>
 						</div>
 					</td>
 					<td class="col-md-2">
-						<a href="my-wishlist.php?page=product&action=add&id=<?php echo $row['pid']; ?>" class="btn-upper btn btn-primary">Add to cart</a>
+						<a href="my-wishlist.php?page=product&action=add&id=<?php echo $row['pid']; ?>" class="btn-upper btn btn-primary">Thêm vào giỏ</a>
 					</td>
 					<td class="col-md-2 close-btn">
-						<a href="my-wishlist.php?del=<?php echo htmlentities($row['wid']);?>" onClick="return confirm('Are you sure you want to delete?')" class=""><i class="fa fa-times"></i></a>
+						<a href="my-wishlist.php?del=<?php echo htmlentities($row['wid']);?>" onClick="return confirm('Bạn có chắc chắn muốn xóa?')" class=""><i class="fa fa-times"></i></a>
 					</td>
 				</tr>
 				<?php } } else{ ?>
 				<tr>
-					<td style="font-size: 18px; font-weight:bold ">Your Wishlist is Empty</td>
+					<td style="font-size: 18px; font-weight:bold ">Danh sách yêu thích của bạn trống</td>
 
 				</tr>
 				<?php } ?>

@@ -13,21 +13,21 @@ $contactno=$_POST['contactnumber'];
 $query=mysqli_query($con,"update users set name='$name',contactno='$contactno' where id='$uid'");
 if($query)
 {
-    echo "<script>alert('Profile Updated successfully');</script>";
+    echo "<script>alert('Hồ sơ đã được cập nhật thành công');</script>";
     echo "<script type='text/javascript'> document.location ='my-profile.php'; </script>";
 }else{
-echo "<script>alert('Something went wrong. Please try again.');</script>";
+echo "<script>alert('Có lỗi xảy ra. Vui lòng thử lại.');</script>";
     echo "<script type='text/javascript'> document.location ='my-profile.php'; </script>";
 } }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping | User Sign up</title>
+        <title>Mua Sắm | Hồ Sơ Người Dùng</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -51,7 +51,7 @@ while($result=mysqli_fetch_array($query)){
 
 ?>
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder"><?php echo htmlentities($result['name']);?>'s Profile</h1>
+                    <h1 class="display-4 fw-bolder">Hồ Sơ Của <?php echo htmlentities($result['name']);?></h1>
                 </div>
 
             </div>
@@ -62,26 +62,26 @@ while($result=mysqli_fetch_array($query)){
      
 <form method="post" name="profile">
      <div class="row">
-         <div class="col-2">Full Name</div>
+         <div class="col-2">Họ Tên</div>
          <div class="col-6"><input type="text" name="fullname" value="<?php echo htmlentities($result['name']);?>" class="form-control" required ></div>
      </div>
        <div class="row mt-3">
-         <div class="col-2">Email Id</div>
+         <div class="col-2">Email</div>
          <div class="col-6"><input type="email" name="emailid" id="emailid" class="form-control" value="<?php echo htmlentities($result['email']);?>" readonly>
          </div>
           
      </div>
 
        <div class="row mt-3">
-         <div class="col-2">Contact Number</div>
-         <div class="col-6"><input type="text" name="contactnumber" value="<?php echo htmlentities($result['contactno']);?>" pattern="[0-9]{10}" title="10 numeric characters only" class="form-control" required></div>
+         <div class="col-2">Số Điện Thoại</div>
+         <div class="col-6"><input type="text" name="contactnumber" value="<?php echo htmlentities($result['contactno']);?>" pattern="[0-9]{10}" title="Chỉ được nhập 10 chữ số" class="form-control" required></div>
      </div>
 
 
 
                <div class="row mt-3">
                  <div class="col-4">&nbsp;</div>
-         <div class="col-6"><input type="submit" name="update" id="update" class="btn btn-primary" value="Update" required></div>
+         <div class="col-6"><input type="submit" name="update" id="update" class="btn btn-primary" value="Cập Nhật" required></div>
      </div>
  </form>
               

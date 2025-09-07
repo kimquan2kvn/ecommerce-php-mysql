@@ -9,7 +9,7 @@ header('location:logout.php');
 if(isset($_GET['del']))
 {
 mysqli_query($con,"delete from subcategory where id = '".$_GET['id']."'");
-echo "<script>alert('Data Deleted');</script>";
+echo "<script>alert('Dữ liệu đã được xóa');</script>";
 echo "<script>window.location.href='manage-subcategories.php'</script>";
 }
 
@@ -23,7 +23,7 @@ echo "<script>window.location.href='manage-subcategories.php'</script>";
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shooping Portal | Manage Sub-Categories</title>
+        <title>Cổng Mua Sắm | Quản Lý Danh Mục Phụ</title>
         <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
@@ -35,39 +35,39 @@ echo "<script>window.location.href='manage-subcategories.php'</script>";
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Manage SubCategories</h1>
+                        <h1 class="mt-4">Quản Lý Danh Mục Phụ</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Manage SubCategories</li>
+                            <li class="breadcrumb-item"><a href="index.html">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Quản Lý Danh Mục Phụ</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-header">
                                 <i class="fas fa-table me-1"></i>
-                               SubCategories Details
+                               Chi Tiết Danh Mục Phụ
                             </div>
                             <div class="card-body">
                                 <table id="datatablesSimple">
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Sub Category</th>
-                                            <th>Category</th>
-                                            <th>Creation date</th>
-                                            <th>Last Updated</th>
-                                            <th>Created by</th>
-                                            <th>Action</th>
+                                            <th>Danh Mục Phụ</th>
+                                            <th>Danh Mục</th>
+                                            <th>Ngày Tạo</th>
+                                            <th>Cập Nhật Cuối</th>
+                                            <th>Tạo Bởi</th>
+                                            <th>Hành Động</th>
                                         </tr>
                                     </thead>
                                     <tfoot>
                                         <tr>
                                         <th>#</th>
 
-                                            <th>Sub Category</th>                                           
-                                            <th>Category</th>
-                                            <th>Creation date</th>
-                                            <th>Last Updated</th>
-                                            <th>Created by</th>
-                                            <th>Action</th>
+                                            <th>Danh Mục Phụ</th>                                           
+                                            <th>Danh Mục</th>
+                                            <th>Ngày Tạo</th>
+                                            <th>Cập Nhật Cuối</th>
+                                            <th>Tạo Bởi</th>
+                                            <th>Hành Động</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
@@ -86,7 +86,7 @@ while($row=mysqli_fetch_array($query))
                                             <td><?php echo htmlentities($row['username']);?></td>
                                             <td>
                                             <a href="edit-subcategory.php?id=<?php echo $row['subid']?>"><i class="fas fa-edit"></i></a> | 
-                                            <a href="manage-subcategories.php?id=<?php echo $row['subid']?>&del=delete" onClick="return confirm('Are you sure you want to delete?')"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+                                            <a href="manage-subcategories.php?id=<?php echo $row['subid']?>&del=delete" onClick="return confirm('Bạn có chắc chắn muốn xóa?')"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
                                         </tr>
                                         <?php $cnt=$cnt+1; } ?>
                                        

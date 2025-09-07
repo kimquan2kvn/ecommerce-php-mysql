@@ -27,7 +27,7 @@ else{
 	    <meta name="keywords" content="MediaCenter, Template, eCommerce">
 	    <meta name="robots" content="all">
 
-	    <title>Shopping Portal | Payment Method</title>
+	    <title>Cổng Mua Sắm | Phương Thức Thanh Toán</title>
 	    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	    <link rel="stylesheet" href="assets/css/main.css">
 	    <link rel="stylesheet" href="assets/css/red.css">
@@ -46,6 +46,138 @@ else{
 		<link href="assets/css/dark-green.css" rel="alternate stylesheet" title="Darkgreen color">
 		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
 		<link href='http://fonts.googleapis.com/css?family=Roboto:300,400,500,700' rel='stylesheet' type='text/css'>
+		<!-- Poppins Global Font CSS -->
+		<link rel="stylesheet" href="css/poppins-global.css">
+		
+		<!-- Custom Payment Method Styles -->
+		<style>
+		.payment-methods {
+			margin: 20px 0;
+		}
+		
+		.payment-option {
+			margin-bottom: 15px;
+			border: 2px solid #e9ecef;
+			border-radius: 8px;
+			transition: all 0.3s ease;
+			background: #fff;
+		}
+		
+		.payment-option:hover {
+			border-color: #007bff;
+			box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+		}
+		
+		.radio-container {
+			display: block;
+			position: relative;
+			padding: 20px;
+			margin: 0;
+			cursor: pointer;
+			font-size: 16px;
+			user-select: none;
+		}
+		
+		.radio-container input {
+			position: absolute;
+			opacity: 0;
+			cursor: pointer;
+		}
+		
+		.checkmark {
+			position: absolute;
+			top: 25px;
+			left: 20px;
+			height: 20px;
+			width: 20px;
+			background-color: #eee;
+			border-radius: 50%;
+			border: 2px solid #ddd;
+		}
+		
+		.radio-container:hover input ~ .checkmark {
+			background-color: #ccc;
+		}
+		
+		.radio-container input:checked ~ .checkmark {
+			background-color: #007bff;
+			border-color: #007bff;
+		}
+		
+		.checkmark:after {
+			content: "";
+			position: absolute;
+			display: none;
+		}
+		
+		.radio-container input:checked ~ .checkmark:after {
+			display: block;
+		}
+		
+		.radio-container .checkmark:after {
+			top: 4px;
+			left: 4px;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: white;
+		}
+		
+		.payment-info {
+			display: flex;
+			align-items: center;
+			margin-left: 50px;
+		}
+		
+		.payment-icon {
+			font-size: 24px;
+			color: #007bff;
+			margin-right: 15px;
+			width: 30px;
+			text-align: center;
+		}
+		
+		.payment-text strong {
+			display: block;
+			color: #333;
+			font-size: 16px;
+			margin-bottom: 5px;
+			font-weight: 600;
+		}
+		
+		.payment-text p {
+			color: #666;
+			margin: 0;
+			font-size: 14px;
+		}
+		
+		.radio-container input:checked ~ .payment-info .payment-icon {
+			color: #007bff;
+		}
+		
+		.radio-container input:checked {
+			background-color: #e3f2fd;
+		}
+		
+		.payment-option:has(input:checked) {
+			border-color: #007bff;
+			background-color: #f8f9ff;
+		}
+		
+		.payment-submit {
+			margin-top: 30px;
+			text-align: center;
+		}
+		
+		.payment-btn {
+			padding: 12px 40px;
+			font-size: 16px;
+			font-weight: 600;
+			border-radius: 6px;
+			min-width: 200px;
+		}
+		</style>
+		
 		<link rel="shortcut icon" href="assets/images/favicon.ico">
 	</head>
     <body class="cnt-home">
@@ -60,8 +192,8 @@ else{
 	<div class="container">
 		<div class="breadcrumb-inner">
 			<ul class="list-inline list-unstyled">
-				<li><a href="home.html">Home</a></li>
-				<li class='active'>Payment Method</li>
+				<li><a href="index.php">Trang Chủ</a></li>
+				<li class='active'>Phương Thức Thanh Toán</li>
 			</ul>
 		</div><!-- /.breadcrumb-inner -->
 	</div><!-- /.container -->
@@ -72,7 +204,7 @@ else{
 		<div class="checkout-box faq-page inner-bottom-sm">
 			<div class="row">
 				<div class="col-md-12">
-					<h2>Choose Payment Method</h2>
+					<h2>Chọn Phương Thức Thanh Toán</h2>
 					<div class="panel-group checkout-steps" id="accordion">
 						<!-- checkout-step-01  -->
 <div class="panel panel-default checkout-step-01">
@@ -81,7 +213,7 @@ else{
 		<div class="panel-heading">
     	<h4 class="unicase-checkout-title">
 	        <a data-toggle="collapse" class="" data-parent="#accordion" href="#collapseOne">
-	         Select your Payment Method
+	         Chọn Phương Thức Thanh Toán Của Bạn
 	        </a>
 	     </h4>
     </div>
@@ -92,10 +224,53 @@ else{
 		<!-- panel-body  -->
 	    <div class="panel-body">
 	    <form name="payment" method="post">
-	    <input type="radio" name="paymethod" value="COD" checked="checked"> COD
-	     <input type="radio" name="paymethod" value="Internet Banking"> Internet Banking
-	     <input type="radio" name="paymethod" value="Debit / Credit card"> Debit / Credit card <br /><br />
-	     <input type="submit" value="submit" name="submit" class="btn btn-primary">
+	    <div class="payment-methods">
+	    	<div class="payment-option">
+	    		<label class="radio-container">
+	    			<input type="radio" name="paymethod" value="COD" checked="checked">
+	    			<span class="checkmark"></span>
+	    			<div class="payment-info">
+	    				<i class="fa fa-truck payment-icon"></i>
+	    				<div class="payment-text">
+	    					<strong>Thanh Toán Khi Nhận Hàng (COD)</strong>
+	    					<p>Thanh toán bằng tiền mặt khi nhận hàng</p>
+	    				</div>
+	    			</div>
+	    		</label>
+	    	</div>
+	    	
+	    	<div class="payment-option">
+	    		<label class="radio-container">
+	    			<input type="radio" name="paymethod" value="Internet Banking">
+	    			<span class="checkmark"></span>
+	    			<div class="payment-info">
+	    				<i class="fa fa-university payment-icon"></i>
+	    				<div class="payment-text">
+	    					<strong>Chuyển Khoản Ngân Hàng</strong>
+	    					<p>Thanh toán qua Internet Banking</p>
+	    				</div>
+	    			</div>
+	    		</label>
+	    	</div>
+	    	
+	    	<div class="payment-option">
+	    		<label class="radio-container">
+	    			<input type="radio" name="paymethod" value="Debit / Credit card">
+	    			<span class="checkmark"></span>
+	    			<div class="payment-info">
+	    				<i class="fa fa-credit-card payment-icon"></i>
+	    				<div class="payment-text">
+	    					<strong>Thẻ Tín Dụng / Ghi Nợ</strong>
+	    					<p>Thanh toán bằng thẻ Visa, MasterCard</p>
+	    				</div>
+	    			</div>
+	    		</label>
+	    	</div>
+	    </div>
+	    
+	    <div class="payment-submit">
+	    	<input type="submit" value="Xác Nhận Thanh Toán" name="submit" class="btn btn-primary btn-lg payment-btn">
+	    </div>
 	    	
 
 	    </form>		

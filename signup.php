@@ -13,25 +13,25 @@ if($count==0){
 $query=mysqli_query($con,"insert into users(name,email,contactno,password) values('$name','$email','$contactno','$password')");
 if($query)
 {
-    echo "<script>alert('You are successfully register');</script>";
+    echo "<script>alert('Bạn đã đăng ký thành công');</script>";
     echo "<script type='text/javascript'> document.location ='login.php'; </script>";
 }
 else{
-echo "<script>alert('Not register something went worng');</script>";
+echo "<script>alert('Đăng ký không thành công, có lỗi xảy ra');</script>";
     echo "<script type='text/javascript'> document.location ='signup.php'; </script>";
 } } else{
- echo "<script>alert('Email id already registered with another accout. Please try  with another email id.');</script>";
+ echo "<script>alert('Email này đã được đăng ký với tài khoản khác. Vui lòng thử với email khác.');</script>";
     echo "<script type='text/javascript'> document.location ='signup.php'; </script>";   
 }}
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping | User Sign up</title>
+        <title>Mua Sắm | Đăng Ký</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->

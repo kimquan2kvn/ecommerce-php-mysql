@@ -5,13 +5,13 @@ if(strlen($_SESSION['id'])==0)
 }else{
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | My Orders</title>
+        <title>Cổng Mua Sắm | Đơn Hàng Của Tôi</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -30,7 +30,7 @@ if(strlen($_SESSION['id'])==0)
 
 
                 <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">My Orders</h1>
+                    <h1 class="display-4 fw-bolder">Đơn Hàng Của Tôi</h1>
                 </div>
 
             </div>
@@ -44,18 +44,18 @@ if(strlen($_SESSION['id'])==0)
         <table class="table">
             <thead>
                 <tr>
-                    <th colspan="4"><h4>My Orders</h4></th>
+                    <th colspan="4"><h4>Đơn Hàng Của Tôi</h4></th>
                 </tr>
             </thead>
             <tr>
                 <thead>
                     <th>#</th>
-                    <th>Order Number </th>
-                    <th>Order Date</th>
-                    <th>Transaction Type</th>
-                    <th>Total Amount</th>
-                    <th>Order Status</th>
-                    <th>Action</th>
+                    <th>Số Đơn Hàng</th>
+                    <th>Ngày Đặt Hàng</th>
+                    <th>Loại Giao Dịch</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái Đơn Hàng</th>
+                    <th>Hành Động</th>
                 </thead>
             </tr>
             <tbody>
@@ -75,19 +75,19 @@ while ($row=mysqli_fetch_array($ret)) {
                     <td><?php echo htmlentities($row['orderNumber']);?></td>
                     <td><?php echo htmlentities($row['orderDate']);?></td>
                     <td><?php echo htmlentities($row['txnType']);?></td>
-                    <td><?php echo htmlentities($row['totalAmount']);?></td>
+                    <td><?php echo number_format(htmlentities($row['totalAmount']));?> VNĐ</td>
                     <td><?php $ostatus=$row['orderStatus'];
-                    if( $ostatus==''): echo "Not Processed Yet";
+                    if( $ostatus==''): echo "Chưa xử lý";
                         else: echo $ostatus; endif;?><br />
                     </td>
-                    <td><a href="order-details.php?onumber=<?php echo htmlentities($row['orderNumber']);?>" class="btn-upper btn btn-primary">Details</a></td>
+                    <td><a href="order-details.php?onumber=<?php echo htmlentities($row['orderNumber']);?>" class="btn-upper btn btn-primary">Chi Tiết</a></td>
                 
                 </tr>
             
                 <?php $cnt++;}  } else{ ?>
                 <tr>
-                    <td style="font-size: 18px; font-weight:bold ">Not Order Yet.&nbsp;
-<a href="shop-categories.php" class="btn-upper btn btn-warning">Continue Shopping</a>
+                    <td style="font-size: 18px; font-weight:bold ">Chưa có đơn hàng nào.&nbsp;
+<a href="shop-categories.php" class="btn-upper btn btn-warning">Tiếp Tục Mua Sắm</a>
                     </td>
 
                 </tr>

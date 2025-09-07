@@ -3,13 +3,13 @@ error_reporting(0);
 include_once('includes/config.php');
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Category wise Shop </title>
+        <title>Cổng Thông Tin Mua Sắm | Cửa Hàng Theo Danh Mục </title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
@@ -31,7 +31,7 @@ while($result=mysqli_fetch_array($query))
 
                 <div class="text-center text-white">
                     <h1 class="display-4 fw-bolder"><?php echo $result['categoryName'];?></h1>
-                    <p class="lead fw-normal text-white-50 mb-0">Catgeory Products/Items</p>
+                    <p class="lead fw-normal text-white-50 mb-0">Sản Phẩm/Mặt Hàng Theo Danh Mục</p>
                 </div>
             <?php } ?>
             </div>
@@ -58,17 +58,17 @@ while($row=mysqli_fetch_array($query))
                                     <!-- Product name-->
                                     <h5 class="fw-bolder"><?php echo htmlentities($row['productName']);?></h5>
                                     <!-- Product price-->
-                                    <span class="text-decoration-line-through">$<?php echo htmlentities($row['productPriceBeforeDiscount']);?></span> - $<?php echo htmlentities($row['productPrice']);?>
+                                    <span class="text-decoration-line-through"><?php echo number_format($row['productPriceBeforeDiscount']); ?> VNĐ</span> - <?php echo number_format($row['productPrice']); ?> VNĐ
                                 </div>
                             </div>
                             <!-- Product actions-->
                             <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="product-details.php?pid=<?php echo htmlentities($row['pid']);?>">View options</a></div>
+                                <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="product-details.php?pid=<?php echo htmlentities($row['pid']);?>">Xem Tùy Chọn</a></div>
                             </div>
                         </div>
                     </div>
                 <?php } }  else{ ?>
-     <h4 style="color:red">No Record found</h4>
+     <h4 style="color:red">Không Tìm Thấy Bản Ghi</h4>
 <?php } ?>
                 </div>
             </div>

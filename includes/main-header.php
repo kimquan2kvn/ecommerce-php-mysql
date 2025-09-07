@@ -20,7 +20,7 @@
 <div class="logo">
 	<a href="index.php">
 		
-		<h2>Shopping Portal</h2>
+		<h2>Cổng Mua Sắm</h2>
 
 	</a>
 </div>		
@@ -50,8 +50,8 @@ if(!empty($_SESSION['cart'])){
 				<div class="total-price-basket">
 					<span class="lbl">cart -</span>
 					<span class="total-price">
-						<span class="sign">Rs.</span>
 						<span class="value"><?php echo $_SESSION['tp']; ?></span>
+						<span class="sign"> VNĐ</span>
 					</span>
 				</div>
 				<div class="basket">
@@ -93,7 +93,7 @@ if(!empty($_SESSION['cart'])){
 						<div class="col-xs-7">
 							
 							<h3 class="name"><a href="product-details.php?pid=<?php echo $row['id'];?>"><?php echo $row['productName']; ?></a></h3>
-							<div class="price">Rs.<?php echo ($row['productPrice']+$row['shippingCharge']); ?>*<?php echo $_SESSION['cart'][$row['id']]['quantity']; ?></div>
+							<div class="price"><?php echo ($row['productPrice']+$row['shippingCharge']); ?> VNĐ *<?php echo $_SESSION['cart'][$row['id']]['quantity']; ?></div>
 						</div>
 						
 					</div>
@@ -106,7 +106,7 @@ if(!empty($_SESSION['cart'])){
 			<div class="clearfix cart-total">
 				<div class="pull-right">
 					
-						<span class="text">Total :</span><span class='price'>Rs.<?php echo $_SESSION['tp']="$totalprice". ".00"; ?></span>
+						<span class="text">Total :</span><span class='price'><?php echo $_SESSION['tp']="$totalprice". ".00"; ?> VNĐ</span>
 						
 				</div>
 			
@@ -126,8 +126,8 @@ if(!empty($_SESSION['cart'])){
 				<div class="total-price-basket">
 					<span class="lbl">cart -</span>
 					<span class="total-price">
-						<span class="sign">Rs.</span>
 						<span class="value">00.00</span>
+						<span class="sign"> VNĐ</span>
 					</span>
 				</div>
 				<div class="basket">

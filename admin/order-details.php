@@ -17,7 +17,7 @@ $currentTime = date( 'd-m-Y h:i:s A', time () );
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Admin| Pending Orders</title>
+	<title>Admin| Chi Tiết Đơn Hàng</title>
 	<link type="text/css" href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link type="text/css" href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
 	<link type="text/css" href="css/theme.css" rel="stylesheet">
@@ -48,7 +48,7 @@ popUpWin = open(URLStr,'popUpWin', 'toolbar=no,location=no,directories=no,status
 
 	<div class="module">
 							<div class="module-head">
-								<h3>Order Details #<?php echo intval($_GET['oid']);?></h3>
+								<h3>Chi Tiết Đơn Hàng #<?php echo intval($_GET['oid']);?></h3>
 							</div>
 							<div class="module-body table">
 
@@ -67,42 +67,42 @@ while($row=mysqli_fetch_array($query))
 {
 ?>										
 										<tr>
-											<th>Order Id</th>
+											<th>Mã Đơn Hàng</th>
 											<td><?php echo htmlentities($row['oid']);?></td>
-											<th>Order Date</th>
+											<th>Ngày Đặt Hàng</th>
 											<td><?php echo htmlentities($row['orderdate']);?></td>
 										</tr>
 										<tr>
-											<th>Username</th>
+											<th>Tên Người Dùng</th>
 											<td><?php echo htmlentities($row['username']);?></td>
-											<th>User Contact Details</th>
+											<th>Thông Tin Liên Hệ</th>
 											<td><?php echo htmlentities($row['useremail']);?>/<?php echo htmlentities($row['usercontact']);?></td>
 										</tr>
 										<tr>
-										<th>User Shipping Details</th>
+										<th>Thông Tin Giao Hàng</th>
 										
 											<td><?php echo htmlentities($row['billingAddress'].",".$row['billingCity'].",".$row['billingState']."-".$row['shippingpincode']);?></td>
 
-												<th>User Billing Details</th>
+												<th>Thông Tin Thanh Toán</th>
 										
 											<td><?php echo htmlentities($row['shippingaddress'].",".$row['shippingcity'].",".$row['shippingstate']."-".$row['billingPincode']);?></td>
 										</tr>
 										<tr>
-											<th>Product Name</th>
+											<th>Tên Sản Phẩm</th>
 											<td><?php echo htmlentities($row['productname']);?></td>
-												<th>Product Image</th>
+												<th>Hình Ảnh Sản Phẩm</th>
 											<td><img src="productimages/<?php echo htmlentities($row['pid']."/".$row['productImage1']);?>" width="100"></td>
 										</tr>
 										<tr>
-											<th>Product Quantity</th>
+											<th>Số Lượng</th>
 											<td><?php echo htmlentities($row['quantity']);?></td>
-												<th>Product Price</th>
+												<th>Giá Sản Phẩm</th>
 											<td><?php echo htmlentities($row['productprice']);?></td>
 										</tr>
 										<tr>
-											<th>Shipping Charge</th>
+											<th>Phí Vận Chuyển</th>
 										<td>	<?php echo htmlentities($row['shippingcharge']);?></td>
-											<th>Grand Total</th>
+											<th>Tổng Cộng</th>
 											<td><?php echo htmlentities($row['quantity']*$row['productprice']+$row['shippingcharge']);?></td>
 										</tr>
 
@@ -119,12 +119,12 @@ $count=mysqli_num_rows($ret);
 			<table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped" style="margin-top:1%;" >
 <?php if($count>0){ ?>
 	<tr>
-		<th colspan="4" style="color:blue; font-size:16px; text-align:center;">Order History</th>
+		<th colspan="4" style="color:blue; font-size:16px; text-align:center;">Lịch Sử Đơn Hàng</th>
 	</tr>
 	<tr>
-		<th>Remark</th>
-		<th>Status</th>
-		<th>Date</th>
+		<th>Ghi Chú</th>
+		<th>Trạng Thái</th>
+		<th>Ngày</th>
 	</tr>
 <?php while($row=mysqli_fetch_array($ret)){?>
 		
@@ -140,7 +140,7 @@ $count=mysqli_num_rows($ret);
 
 
 										<tr>
-											<td colspan="4">    <a href="updateorder.php?oid=<?php echo htmlentities($orderid);?>" title="Update order" target="_blank" class="btn btn-primary">Take Action</a>
+											<td colspan="4">										    <a href="updateorder.php?oid=<?php echo htmlentities($orderid);?>" title="Cập nhật đơn hàng" target="_blank" class="btn btn-primary">Thực Hiện Hành Động</a>
 											</td>
 											</tr>
 										</table>

@@ -11,7 +11,7 @@ if(isset($_POST['submit']))
 $contactno=$_POST['cnumber'];
 $id=intval($_SESSION["aid"]);
 $sql=mysqli_query($con,"update tbladmin set contactNumber='$contactno' where id='$id'");
-echo "<script>alert('Profile Updated successfully');</script>";
+echo "<script>alert('Hồ sơ đã được cập nhật thành công');</script>";
 echo "<script>window.location.href='admin-profile.php'</script>";
 }
 ?>
@@ -24,7 +24,7 @@ echo "<script>window.location.href='admin-profile.php'</script>";
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Shopping Portal | Admin Profile</title>
+        <title>Cổng Mua Sắm | Hồ Sơ Quản Trị</title>
         <link href="css/styles.css" rel="stylesheet" />
         <script src="js/all.min.js" crossorigin="anonymous"></script>
     </head>
@@ -35,10 +35,10 @@ echo "<script>window.location.href='admin-profile.php'</script>";
             <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
-                        <h1 class="mt-4">Update Admin Profile</h1>
+                        <h1 class="mt-4">Cập Nhật Hồ Sơ Quản Trị</h1>
                         <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Update Admin Profile</li>
+                            <li class="breadcrumb-item"><a href="dashboard.php">Bảng Điều Khiển</a></li>
+                            <li class="breadcrumb-item active">Cập Nhật Hồ Sơ Quản Trị</li>
                         </ol>
                         <div class="card mb-4">
                             <div class="card-body">
@@ -50,25 +50,25 @@ while($row=mysqli_fetch_array($query))
 ?>	                            	
 <form  method="post">                                
 <div class="row">
-<div class="col-3">Admin userName(used for login)</div>
+<div class="col-3">Tên đăng nhập quản trị (dùng để đăng nhập)</div>
 <div class="col-4"><input type="text" value="<?php echo  htmlentities($row['username']);?>"  name="username" class="form-control" readonly></div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-3">Contact No.</div>
+<div class="col-3">Số Điện Thoại</div>
 <div class="col-4"><input type="text" value="<?php echo  htmlentities($row['contactNumber']);?>"  name="cnumber" class="form-control" required></div>
 </div>
 <div class="row" style="margin-top:1%;">
-<div class="col-3">Reg. Date</div>
+<div class="col-3">Ngày Đăng Ký</div>
 <div class="col-4"><input type="text" value="<?php echo  htmlentities($row['creationDate']);?>"  name="regdate" class="form-control" readonly></div>
 </div>
 <div class="row" style="margin-top:1%;">
-<div class="col-3">Profile Last Updation Date</div>
+<div class="col-3">Ngày Cập Nhật Hồ Sơ Cuối</div>
 <div class="col-4"><input type="text" value="<?php echo  htmlentities($row['updationDate']);?>"  name="updatedate" class="form-control" readonly></div>
 </div>
 
 <div class="row" style="margin-top:1%;">
-<div class="col-7" align="center"><button type="submit" name="submit" class="btn btn-primary">Update</button></div>
+<div class="col-7" align="center"><button type="submit" name="submit" class="btn btn-primary">Cập Nhật</button></div>
 </div>
 
 </form>
