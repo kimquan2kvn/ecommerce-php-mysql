@@ -16,14 +16,14 @@ if(isset($_POST['submit']))
 	$category=$_POST['category'];
 	$description=$_POST['description'];
 $sql=mysqli_query($con,"insert into category(categoryName,categoryDescription) values('$category','$description')");
-$_SESSION['msg']="Category Created !!";
+$_SESSION['msg']="Danh mục đã được tạo !!";
 
 }
 
 if(isset($_GET['del']))
 		  {
 		          mysqli_query($con,"delete from category where id = '".$_GET['id']."'");
-                  $_SESSION['delmsg']="Category deleted !!";
+                  $_SESSION['delmsg']="Danh mục đã được xóa !!";
 		  }
 
 ?>
@@ -32,7 +32,7 @@ if(isset($_GET['del']))
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Admin| Category</title>
+	<title>Admin| Danh Mục</title>
 	<link type="text/css" href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link type="text/css" href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
 	<link type="text/css" href="css/theme.css" rel="stylesheet">
@@ -51,7 +51,7 @@ if(isset($_GET['del']))
 
 						<div class="module">
 							<div class="module-head">
-								<h3>Category</h3>
+								<h3>Danh Mục</h3>
 							</div>
 							<div class="module-body">
 
@@ -59,7 +59,7 @@ if(isset($_GET['del']))
 {?>
 									<div class="alert alert-success">
 										<button type="button" class="close" data-dismiss="alert">×</button>
-									<strong>Well done!</strong>	<?php echo htmlentities($_SESSION['msg']);?><?php echo htmlentities($_SESSION['msg']="");?>
+									<strong>Thành công!</strong>	<?php echo htmlentities($_SESSION['msg']);?><?php echo htmlentities($_SESSION['msg']="");?>
 									</div>
 <?php } ?>
 
@@ -68,7 +68,7 @@ if(isset($_GET['del']))
 {?>
 									<div class="alert alert-error">
 										<button type="button" class="close" data-dismiss="alert">×</button>
-									<strong>Oh snap!</strong> 	<?php echo htmlentities($_SESSION['delmsg']);?><?php echo htmlentities($_SESSION['delmsg']="");?>
+									<strong>Lỗi!</strong> 	<?php echo htmlentities($_SESSION['delmsg']);?><?php echo htmlentities($_SESSION['delmsg']="");?>
 									</div>
 <?php } ?>
 
@@ -77,15 +77,15 @@ if(isset($_GET['del']))
 			<form class="form-horizontal row-fluid" name="Category" method="post" >
 									
 <div class="control-group">
-<label class="control-label" for="basicinput">Category Name</label>
+<label class="control-label" for="basicinput">Tên Danh Mục</label>
 <div class="controls">
-<input type="text" placeholder="Enter category Name"  name="category" class="span8 tip" required>
+<input type="text" placeholder="Nhập tên danh mục"  name="category" class="span8 tip" required>
 </div>
 </div>
 
 
 <div class="control-group">
-											<label class="control-label" for="basicinput">Description</label>
+											<label class="control-label" for="basicinput">Mô Tả</label>
 											<div class="controls">
 												<textarea class="span8" name="description" rows="5"></textarea>
 											</div>
@@ -93,7 +93,7 @@ if(isset($_GET['del']))
 
 	<div class="control-group">
 											<div class="controls">
-												<button type="submit" name="submit" class="btn btn-primary">Create</button>
+												<button type="submit" name="submit" class="btn btn-primary">Tạo</button>
 											</div>
 										</div>
 									</form>
@@ -103,18 +103,18 @@ if(isset($_GET['del']))
 
 	<div class="module">
 							<div class="module-head">
-								<h3>Manage Categories</h3>
+								<h3>Quản Lý Danh Mục</h3>
 							</div>
 							<div class="module-body table">
 								<table cellpadding="0" cellspacing="0" border="0" class="datatable-1 table table-bordered table-striped	 display" width="100%">
 									<thead>
 										<tr>
 											<th>#</th>
-											<th>Category</th>
-											<th>Description</th>
-											<th>Creation date</th>
-											<th>Last Updated</th>
-											<th>Action</th>
+											<th>Danh Mục</th>
+											<th>Mô Tả</th>
+											<th>Ngày Tạo</th>
+											<th>Cập Nhật Cuối</th>
+											<th>Hành Động</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -132,7 +132,7 @@ while($row=mysqli_fetch_array($query))
 											<td><?php echo htmlentities($row['updationDate']);?></td>
 											<td>
 											<a href="edit-category.php?id=<?php echo $row['id']?>" ><i class="icon-edit"></i></a>
-											<a href="category.php?id=<?php echo $row['id']?>&del=delete" onClick="return confirm('Are you sure you want to delete?')"><i class="icon-remove-sign"></i></a></td>
+											<a href="category.php?id=<?php echo $row['id']?>&del=delete" onClick="return confirm('Bạn có chắc chắn muốn xóa?')"><i class="icon-remove-sign"></i></a></td>
 										</tr>
 										<?php $cnt=$cnt+1; } ?>
 										

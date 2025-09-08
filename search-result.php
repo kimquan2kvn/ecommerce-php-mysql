@@ -169,9 +169,9 @@ while($row=mysqli_fetch_array($sql))
 					<!-- ========================================== SECTION – HERO ========================================= -->
 
 	<div id="category" class="category-carousel hidden-xs">
-		<div class="item">	
-			<div class="image">
-				<img src="assets/images/banners/cat-banner-3.jpg" alt="" class="img-responsive">
+		<div class="item" style="height: 80px">	
+			<div style="display: flex; justify-content: center; align-items: center; min-height: 80px">
+				<h3> Kết quả tìm kiếm</h3>
 			</div>
 			<div class="container-fluid">
 				<div class="caption vertical-top text-left">

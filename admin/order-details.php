@@ -140,7 +140,7 @@ $count=mysqli_num_rows($ret);
 
 
 										<tr>
-											<td colspan="4">										    <a href="updateorder.php?oid=<?php echo htmlentities($orderid);?>" title="Cập nhật đơn hàng" target="_blank" class="btn btn-primary">Thực Hiện Hành Động</a>
+											<td colspan="4">										    <a href="updateorder.php?oid=<?php echo htmlentities($orderid);?>" title="Cập nhật đơn hàng" target="_blank" class="btn btn-primary">Cập nhật đơn hàng</a>
 											</td>
 											</tr>
 										</table>

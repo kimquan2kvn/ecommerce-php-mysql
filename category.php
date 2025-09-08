@@ -166,27 +166,19 @@ if (isset($_GET['pid']) && $_GET['action'] == "wishlist") {
 					<!-- ========================================== SECTION – HERO ========================================= -->
 
 					<div id="category" class="category-carousel hidden-xs">
-						<div class="item">
-							<div class="image">
-								<img src="assets/images/banners/cat-banner-1.jpg" alt="" class="img-responsive">
-							</div>
-							<div class="container-fluid">
-								<div class="caption vertical-top text-left">
-									<div class="big-text">
-										<br />
-									</div>
-
-									<?php $sql = mysqli_query($con, "select categoryName  from category where id='$cid'");
-									while ($row = mysqli_fetch_array($sql)) {
-									?>
-
-										<div class="excerpt hidden-sm hidden-md">
+						<div class="item" style="height: 120px; background: #12cca7; border-radius: 10px; margin-bottom: 20px;">
+							<div style="display: flex; justify-content: center; align-items: center; min-height: 120px; position: relative;">
+								<?php $sql = mysqli_query($con, "select categoryName  from category where id='$cid'");
+								while ($row = mysqli_fetch_array($sql)) {
+								?>
+									<div style="text-align: center; color: white;">
+										<h2 style="margin: 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-family: 'PoppinsRegular', sans-serif;">
 											<?php echo htmlentities($row['categoryName']); ?>
-										</div>
-									<?php } ?>
-
-								</div><!-- /.caption -->
-							</div><!-- /.container-fluid -->
+										</h2>
+										<p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;">Khám phá các sản phẩm trong danh mục này</p>
+									</div>
+								<?php } ?>
+							</div>
 						</div>
 					</div>
 

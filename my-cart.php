@@ -397,12 +397,12 @@ while($row=mysqli_fetch_array($query))
 		</tbody><!-- /tbody -->
 	</table>
 	<?php } else {
-echo "Your shopping Cart is empty";
+echo "Giỏ hàng của bạn trống";
 		}?>
 </div>			</div>
 		</div> 
 		</form>
-<?php echo include('includes/brands-slider.php');?>
+<?php include('includes/brands-slider.php');?>
 </div>
 </div>
 <?php include('includes/footer.php');?>

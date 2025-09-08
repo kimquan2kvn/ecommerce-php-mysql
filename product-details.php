@@ -99,9 +99,7 @@ if(isset($_POST['submit']))
 		<div class="breadcrumb-inner">
 <?php
 $ret=mysqli_query($con,"select category.categoryName as catname,subcategory.subcategory as subcatname,products.productName as pname from products join category on category.id=products.category join subcategory on subcategory.id=products.subcategory where products.id='$pid'");
-while ($rw=mysqli_fetch_array($ret)) {
-
-?>
+while ($rw=mysqli_fetch_array($ret)) {?>
 
 
 			<ul class="list-inline list-unstyled">
@@ -173,7 +171,7 @@ while ($rws=mysqli_fetch_array($ret)) {
 									<?php echo number_format(htmlentities($rws['productPrice']));?> VNĐ
 								</span>
 									
-							    <span class="price-before-discount"><?php echo number_format(htmlentities($row['productPriceBeforeDiscount']));?> VNĐ</span>					
+							    <span class="price-before-discount"><?php echo number_format(htmlentities($rws['productPriceBeforeDiscount']));?> VNĐ</span>					
 							
 							</div><!-- /.product-price -->
 							
@@ -183,12 +181,11 @@ while ($rws=mysqli_fetch_array($ret)) {
 							<div class="action">
 								
 								<div class="add-cart-button btn-group">
-									<button class="btn btn-primary icon" data-toggle="dropdown" type="button">
-								<?php if($row['productAvailability']=='In Stock'){?>
+								<?php if($rws['productAvailability']=='In Stock'){?>
 										<button class="btn btn-primary icon" data-toggle="dropdown" type="button">
 								<i class="fa fa-shopping-cart"></i>													
 							</button>
-							<a href="category.php?page=product&action=add&id=<?php echo $row['id']; ?>">
+							<a href="category.php?page=product&action=add&id=<?php echo $rws['id']; ?>">
 							<button class="btn btn-primary" type="button">Thêm vào giỏ</button></a>
 								<?php } else {?>
 							<div class="action" style="color:red">Hết Hàng</div>

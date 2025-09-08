@@ -42,7 +42,7 @@ $num = mysqli_num_rows($ret);
 									<li>
 										<a href="delivered-orders.php">
 											<i class="icon-inbox"></i>
-											Delivered Orders
+											Đơn hàng đã giao
 								<?php	
 	$status='Delivered';									 
 $rt = mysqli_query($con,"SELECT * FROM Orders where orderStatus='$status'");

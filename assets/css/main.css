@@ -49,15 +49,24 @@ a {
   -o-transition: all 0.2s linear 0s;
   transition: all 0.2s linear 0s;
 }
-body {
+:root {
+  --bs-font-sans-serif: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+p, h1, h2, h3, h4, h5, h6, span, div, a, button, input, textarea, select, label, th, td {
+  font-family: var(--bs-font-sans-serif) !important;
+}
+
+body:not(i) {
   font-size: 13px;
   color: #666666;
   background-color: #fff;
   overflow-x: hidden;
   margin: 0;
   padding: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--bs-font-sans-serif) !important;
 }
+
 ul {
   margin: 0;
   padding: 0;
@@ -104,6 +113,11 @@ button.search-button:hover {
   font-family: 'LatoBold';
   src: url('../fonts/lato/lato-bold.eot');
   src: url('../fonts/lato/lato-bold.eot') format('embedded-opentype'), url('../fonts/lato/lato-bold.woff2') format('woff2'), url('../fonts/lato/lato-bold.woff') format('woff'), url('../fonts/lato/lato-bold.ttf') format('truetype'), url('../fonts/lato/lato-bold.svg#LatoBold') format('svg');
+}
+@font-face {
+  font-family: 'PoppinsRegular';
+  src: url('../fonts/poppins/poppins-regular.eot');
+  src: url('../fonts/poppins/poppins-regular.eot') format('embedded-opentype'), url('../fonts/poppins/poppins-regular.woff2') format('woff2'), url('../fonts/poppins/poppins-regular.woff') format('woff'), url('../fonts/poppins/poppins-regular.ttf') format('truetype'), url('../fonts/poppins/poppins-regular.svg#PoppinsRegular') format('svg');
 }
 .btn-upper {
   text-transform: uppercase;
@@ -1081,6 +1095,9 @@ a {
   padding: 13px;
   width: 67%;
   border: none !important;
+}
+.main-header .top-search-holder .search-area .search-field:focus-visible {
+  outline: none;
 }
 .main-header .top-search-holder .search-area .categories-filter {
   border-right: 1px solid #E0E0E0;
@@ -5206,6 +5223,6 @@ a {
 .body-content .sign-in-page .register-form .form-group {
   margin-bottom: 25px;
 }
-.breadcrumb-inner li {
-  min-width: 90px !important;
+.breadcrumb-inner ul li {
+  display: inline !important;
 }

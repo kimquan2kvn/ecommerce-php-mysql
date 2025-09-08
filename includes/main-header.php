@@ -30,7 +30,7 @@
     <form name="search" method="post" action="search-result.php">
         <div class="control-group">
 
-            <input class="search-field" placeholder="Search here..." name="product" required="required" />
+            <input class="search-field" placeholder="Tìm kiếm sản phẩm..." name="product" required="required" />
 
             <button class="search-button" type="submit" name="search"></button>    
 
@@ -93,7 +93,7 @@ if(!empty($_SESSION['cart'])){
 						<div class="col-xs-7">
 							
 							<h3 class="name"><a href="product-details.php?pid=<?php echo $row['id'];?>"><?php echo $row['productName']; ?></a></h3>
-							<div class="price"><?php echo ($row['productPrice']+$row['shippingCharge']); ?> VNĐ *<?php echo $_SESSION['cart'][$row['id']]['quantity']; ?></div>
+							<div class="price"><?php echo number_format($row['productPrice']+$row['shippingCharge']); ?> VNĐ *<?php echo $_SESSION['cart'][$row['id']]['quantity']; ?></div>
 						</div>
 						
 					</div>
@@ -106,7 +106,7 @@ if(!empty($_SESSION['cart'])){
 			<div class="clearfix cart-total">
 				<div class="pull-right">
 					
-						<span class="text">Total :</span><span class='price'><?php echo $_SESSION['tp']="$totalprice". ".00"; ?> VNĐ</span>
+						<span class="text">Total :</span><span class='price'><?php echo $_SESSION['tp']=number_format($totalprice); ?> VNĐ</span>
 						
 				</div>
 			
@@ -146,7 +146,7 @@ if(!empty($_SESSION['cart'])){
 				<div class="cart-item product-summary">
 					<div class="row">
 						<div class="col-xs-12">
-							Your Shopping Cart is Empty.
+							Giỏ hàng của bạn trống
 						</div>
 						
 						

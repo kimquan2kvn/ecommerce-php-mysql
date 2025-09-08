@@ -137,7 +137,7 @@ if (isset($_GET['action']) && $_GET['action'] == "add") {
 						<div class="info-boxes wow fadeInUp">
 							<div class="info-boxes-inner">
 								<div class="row">
-									<div class="col-md-6 col-sm-4 col-lg-4">
+									<div class="col-md-4 col-sm-4 col-xs-12">
 										<div class="info-box">
 											<div class="row">
 												<div class="col-xs-2">
@@ -151,28 +151,28 @@ if (isset($_GET['action']) && $_GET['action'] == "add") {
 										</div>
 									</div><!-- .col -->
 
-									<div class="hidden-md col-sm-4 col-lg-4">
+									<div class="col-md-4 col-sm-4 col-xs-12">
 										<div class="info-box">
 											<div class="row">
 												<div class="col-xs-2">
 													<i class="icon fa fa-truck"></i>
 												</div>
 												<div class="col-xs-10">
-													<h4 class="info-box-heading orange">miễn phí vận chuyển</h4>
+													<h4 class="info-box-heading orange">free ship</h4>
 												</div>
 											</div>
 											<h6 class="text">miễn phí vận chuyển cho đơn hàng trên 600.000 VNĐ</h6>
 										</div>
 									</div><!-- .col -->
 
-									<div class="col-md-6 col-sm-4 col-lg-4">
+									<div class="col-md-4 col-sm-4 col-xs-12">
 										<div class="info-box">
 											<div class="row">
 												<div class="col-xs-2">
 													<i class="icon fa fa-gift"></i>
 												</div>
 												<div class="col-xs-10">
-													<h4 class="info-box-heading red">Khuyến Mãi Đặc Biệt</h4>
+													<h4 class="info-box-heading red">sale</h4>
 												</div>
 											</div>
 											<h6 class="text">Tất cả sản phẩm giảm giá lên đến 20%</h6>
