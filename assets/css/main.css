@@ -5226,3 +5226,48 @@ a {
 .breadcrumb-inner ul li {
   display: inline !important;
 }
+.product-image img {
+  object-fit: cover;
+  width: 100%;
+  height: 250px;
+}
+
+/* Fix product card heights */
+.products {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info .name {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.product-price {
+  margin-top: auto;
+}
+
+/* Ensure equal height columns */
+.category-product .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.category-product .col-sm-6.col-md-4 {
+  display: flex;
+  margin-bottom: 30px;
+}

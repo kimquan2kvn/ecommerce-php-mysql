@@ -104,28 +104,23 @@ if (isset($_GET['action']) && $_GET['action'] == "add") {
 						<div id="hero" class="homepage-slider3">
 							<div id="owl-main" class="owl-carousel owl-inner-nav owl-ui-sm">
 								<div class="full-width-slider">
-									<div class="item" style="background-image: url(assets/images/sliders/slider3.jpg);">
+									<div class="item" style="background-image: url(https://theme.hstatic.net/200000293662/1001283807/14/slider_3.jpg?v=600);">
 										<!-- /.container-fluid -->
 									</div><!-- /.item -->
 								</div><!-- /.full-width-slider -->
 								<div class="full-width-slider">
-									<div class="item" style="background-image: url(assets/images/sliders/slider4.png);">
+									<div class="item" style="background-image: url(https://aocaulongthietke.com/wp-content/uploads/2021/06/Banner-trang-chu-ao-bong-chuyen-thiet-ke.jpg);">
 										<!-- /.container-fluid -->
 									</div><!-- /.item -->
 								</div><!-- /.full-width-slider -->
 								<div class="full-width-slider">
-									<div class="item" style="background-image: url(assets/images/sliders/slider5.jpg);">
+									<div class="item" style="background-image: url(https://justplay.vn/wp-content/uploads/2025/04/banner-4-3-1.jpg);">
 										<!-- /.container-fluid -->
 									</div><!-- /.item -->
 								</div><!-- /.full-width-slider -->
 								<div class="full-width-slider">
-									<div class="item" style="background-image: url(assets/images/sliders/slider1.png);">
+									<div class="item" style="background-image: url(https://rikisport.vn/wp-content/uploads/2024/09/WEBSITE-BANNER-NU.jpg);">
 										<!-- /.container-fluid -->
-									</div><!-- /.item -->
-								</div><!-- /.full-width-slider -->
-
-								<div class="full-width-slider">
-									<div class="item full-width-slider" style="background-image: url(assets/images/sliders/slider2.png);">
 									</div><!-- /.item -->
 								</div><!-- /.full-width-slider -->
 
