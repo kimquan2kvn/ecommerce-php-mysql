@@ -112,7 +112,7 @@ if(!empty($_SESSION['cart'])){
 			
 				<div class="clearfix"></div>
 					
-				<a href="my-cart.php" class="btn btn-upper btn-primary btn-block m-t-20">My Cart</a>	
+				<a href="my-cart.php" class="btn btn-upper btn-primary btn-block m-t-20">Giỏ Hàng</a>	
 			</div><!-- /.cart-total-->
 					
 				
@@ -160,7 +160,7 @@ if(!empty($_SESSION['cart'])){
 				
 				<div class="clearfix"></div>
 					
-				<a href="index.php" class="btn btn-upper btn-primary btn-block m-t-20">Continue Shooping</a>	
+				<a href="index.php" class="btn btn-upper btn-primary btn-block m-t-20">Mua Sắm</a>	
 			</div><!-- /.cart-total-->
 					
 				
